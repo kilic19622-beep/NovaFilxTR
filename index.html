@@ -2,648 +2,174 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NovaFlixTR | Film ve Dizi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaFlixTR | Film Dünyası</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#060c18;
-  --bg-elev:#0b1324;
-  --panel:#101b30;
-  --panel-2:#15233d;
-  --blue:#1677ff;
-  --blue-hover:#2985ff;
-  --text:#f8fafc;
-  --muted:#8fa0b8;
-  --border:#1b2a44;
-}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  min-height:100vh;
-}
-
-/* Header */
-header{
-  height:70px;
-  background:rgba(7,13,26,0.92);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(255,255,255,0.05);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 36px;
-  gap:24px;
-  position:sticky;
-  top:0;
-  z-index:20;
-}
-.header-left{display:flex;align-items:center;gap:36px}
-.logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:24px;
-  font-weight:800;
-  letter-spacing:-0.4px;
-  text-decoration:none;
-  color:#fff;
-}
-.logo span{color:var(--blue)}
-nav{display:flex;align-items:center;gap:24px}
-nav a{
-  color:#cbd5e1;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:500;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  transition:color .2s;
-}
-nav a:hover,nav a.active{color:#fff}
-.live-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#ef4444;
-  box-shadow:0 0 8px #ef4444;
-}
-
-.header-right{display:flex;align-items:center;gap:14px}
-.search-wrap{
-  position:relative;
-  display:flex;
-  align-items:center;
-}
-.search-wrap svg{
-  position:absolute;
-  left:14px;
-  width:16px;
-  height:16px;
-  color:#7f92ad;
-  pointer-events:none;
-}
-.search{
-  background:#10192b;
-  border:1px solid #1e2e49;
-  border-radius:10px;
-  padding:9px 14px 9px 38px;
-  color:#fff;
-  font-size:13.5px;
-  width:240px;
-  outline:none;
-  transition:border-color .2s,background .2s;
-}
-.search::placeholder{color:#788aa4}
-.search:focus{border-color:var(--blue);background:#131f36}
-
-.login-btn{
-  background:transparent;
-  border:0;
-  color:#dbeafe;
-  font-size:14px;
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  cursor:pointer;
-  padding:8px 10px;
-  border-radius:8px;
-  transition:background .2s,color .2s;
-}
-.login-btn:hover{background:#121f36;color:#fff}
-
-/* Main Container */
-main{
-  max-width:1420px;
-  margin:0 auto;
-  padding:22px 36px 64px;
-}
-
-/* Hero Banner */
-.hero{
-  position:relative;
-  height:450px;
-  border-radius:18px;
-  overflow:hidden;
-  border:1px solid #17253d;
-  background:#091120;
-  display:flex;
-  align-items:flex-end;
-  padding:42px 46px;
-}
-.hero-bg{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center 22%;
-}
-.hero::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(90deg, rgba(6,12,24,0.94) 0%, rgba(6,12,24,0.68) 46%, rgba(6,12,24,0.22) 100%),
-    linear-gradient(180deg, rgba(6,12,24,0.12) 0%, rgba(6,12,24,0.35) 55%, rgba(6,12,24,0.96) 100%);
-  pointer-events:none;
-}
-.hero-content{
-  position:relative;
-  z-index:2;
-  max-width:640px;
-}
-.hero-meta{
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:14px;
-  font-size:13px;
-  color:#cbd5e1;
-  margin-bottom:12px;
-}
-.meta-item{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-}
-.meta-item svg{width:14px;height:14px;color:#94a3b8}
-.badge-4k{
-  border:1px solid rgba(148,163,184,0.45);
-  color:#e2e8f0;
-  font-size:11px;
-  font-weight:700;
-  padding:2px 7px;
-  border-radius:5px;
-  letter-spacing:0.4px;
-}
-.hero h1{
-  font-size:44px;
-  font-weight:800;
-  line-height:1.12;
-  letter-spacing:-0.6px;
-  margin-bottom:22px;
-}
-.hero-actions{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.btn-watch{
-  background:var(--blue);
-  color:#fff;
-  border:0;
-  border-radius:9px;
-  padding:11px 22px;
-  font-size:14px;
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  cursor:pointer;
-  transition:background .2s,transform .15s;
-}
-.btn-watch:hover{background:var(--blue-hover)}
-.btn-watch:active{transform:scale(0.98)}
-
-.btn-list{
-  background:rgba(16,26,45,0.88);
-  color:#f1f5f9;
-  border:1px solid rgba(148,163,184,0.28);
-  border-radius:9px;
-  padding:11px 18px;
-  font-size:14px;
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  cursor:pointer;
-  transition:background .2s,border-color .2s;
-}
-.btn-list:hover{background:rgba(25,40,68,0.95);border-color:rgba(148,163,184,0.5)}
-.btn-list.saved{border-color:#38bdf8;color:#7dd3fc}
-
-/* Filter & Sort Bar */
-.toolbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  flex-wrap:wrap;
-  margin:22px 0 24px;
-}
-.select-group{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.select-wrap{
-  position:relative;
-  display:inline-flex;
-  align-items:center;
-}
-.select-wrap select{
-  appearance:none;
-  background:#0e1729;
-  color:#e2e8f0;
-  border:1px solid #1d2c46;
-  border-radius:9px;
-  padding:9px 34px 9px 14px;
-  font-size:13.5px;
-  font-weight:500;
-  cursor:pointer;
-  outline:none;
-  transition:border-color .2s;
-}
-.select-wrap select:hover,.select-wrap select:focus{border-color:#334e7a}
-.select-wrap svg{
-  position:absolute;
-  right:11px;
-  width:14px;
-  height:14px;
-  color:#94a3b8;
-  pointer-events:none;
-}
-
-.sort-tabs{
-  display:inline-flex;
-  align-items:center;
-  background:#0c1424;
-  border:1px solid #192740;
-  border-radius:10px;
-  padding:4px;
-  gap:4px;
-}
-.sort-tab{
-  background:transparent;
-  border:0;
-  color:#94a3b8;
-  font-size:13px;
-  font-weight:600;
-  padding:7px 14px;
-  border-radius:7px;
-  cursor:pointer;
-  transition:background .2s,color .2s;
-}
-.sort-tab:hover{color:#e2e8f0}
-.sort-tab.active{
-  background:var(--blue);
-  color:#fff;
-}
-
-/* 7-Column Movie Grid */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:22px 16px;
-}
-.card{
-  cursor:pointer;
-  min-width:0;
-  transition:transform .22s ease;
-}
-.card:hover{transform:translateY(-4px)}
-.poster-box{
-  aspect-ratio:2 / 3;
-  border-radius:11px;
-  overflow:hidden;
-  background:#111c30;
-  border:1px solid rgba(255,255,255,0.06);
-  box-shadow:0 10px 24px rgba(0,0,0,0.45);
-}
-.poster-box img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.card-title{
-  margin-top:9px;
-  font-size:13.5px;
-  font-weight:700;
-  color:#f8fafc;
-  line-height:1.3;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-}
-.card-sub{
-  margin-top:4px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  font-size:11.5px;
-  color:#7e90aa;
-}
-.card-genre{
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.card-year{flex-shrink:0}
-
-.empty-state{
-  grid-column:1/-1;
-  text-align:center;
-  padding:48px 20px;
-  color:var(--muted);
-  background:#0c1526;
-  border:1px dashed #1f3150;
-  border-radius:12px;
-}
-
-/* Modal */
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(2,6,14,0.82);
-  backdrop-filter:blur(6px);
-  z-index:50;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.modal.open{display:flex}
-.modal-card{
-  background:#0e182b;
-  border:1px solid #223554;
-  border-radius:16px;
-  max-width:540px;
-  width:100%;
-  overflow:hidden;
-  position:relative;
-  box-shadow:0 24px 60px rgba(0,0,0,0.7);
-}
-.modal-close{
-  position:absolute;
-  top:14px;
-  right:14px;
-  width:34px;
-  height:34px;
-  border-radius:8px;
-  border:1px solid rgba(255,255,255,0.16);
-  background:rgba(9,15,28,0.8);
-  color:#fff;
-  font-size:16px;
-  cursor:pointer;
-  z-index:2;
-}
-.modal-banner{
-  width:100%;
-  height:240px;
-  object-fit:cover;
-  display:block;
-}
-.modal-body{padding:22px 24px 26px}
-.modal-meta{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  font-size:12.5px;
-  color:#93c5fd;
-  margin-bottom:8px;
-}
-.modal-body h2{font-size:22px;margin-bottom:10px}
-.modal-body p{color:#9fb0c7;font-size:14px;line-height:1.6}
-.modal-actions{margin-top:18px;display:flex;gap:10px}
-
-@media(max-width:1180px){
-  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-@media(max-width:860px){
-  header{padding:0 18px}
-  main{padding:18px 18px 48px}
-  nav{display:none}
-  .search{width:170px}
-  .hero{height:380px;padding:26px}
-  .hero h1{font-size:30px}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
-}
-@media(max-width:520px){
-  .search{width:130px;padding-left:32px}
-  .login-btn span{display:none}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body{background:#090a0e;color:white;font-family:Arial,sans-serif}
+header{height:75px;background:#101116;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:10}
+.logo{font-size:29px;font-weight:900;color:#ed1c24}
+nav{display:flex;gap:24px}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:#ed1c24}
+.search{background:#20212a;border:1px solid #393a42;color:white;padding:12px 15px;border-radius:7px;width:210px;outline:none}
+.hero{height:480px;display:flex;align-items:center;padding:6%;background:linear-gradient(90deg,#090a0e 5%,rgba(9,10,14,.7) 48%,transparent),linear-gradient(0deg,#090a0e,transparent 50%),url('https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg') center 25%/cover}
+.hero-content{max-width:550px}
+.tag{color:#ed1c24;font-weight:bold;letter-spacing:3px;font-size:13px}
+.hero h1{font-size:55px;margin:18px 0}
+.hero p{color:#ddd;line-height:1.7;font-size:15px}
+.btn{display:inline-block;margin-top:25px;background:#e50914;color:white;text-decoration:none;padding:14px 27px;border-radius:5px;font-weight:bold;cursor:pointer;border:0}
+.btn:hover{background:#b80710}
+section{padding:28px 6%}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.section-head h2{font-size:22px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.category{padding:10px 17px;background:#1b1c24;border:1px solid #333;color:#ddd;border-radius:20px;cursor:pointer}
+.category.active,.category:hover{background:#e50914;border-color:#e50914;color:white}
+.movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.movie{background:#15161d;border-radius:9px;overflow:hidden;cursor:pointer;transition:.25s}
+.movie:hover{transform:translateY(-6px);box-shadow:0 10px 25px #0009}
+.movie img{width:100%;height:260px;object-fit:cover;display:block;background:#222}
+.movie-info{padding:12px}
+.movie h3{font-size:15px;margin-bottom:7px}
+.movie p{font-size:12px;color:#999}
+.movie .rating{color:#ffc107;margin-top:9px;font-size:13px}
+.empty{color:#aaa;padding:25px 0}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#171820;max-width:550px;width:100%;border-radius:12px;overflow:hidden;position:relative}
+.modal-box img{width:100%;height:250px;object-fit:cover}
+.modal-content{padding:23px}
+.modal-content p{color:#ccc;line-height:1.6;margin-top:12px}
+.close{position:absolute;right:12px;top:12px;background:#e50914;color:white;border:0;border-radius:50%;width:35px;height:35px;font-size:20px;cursor:pointer}
+footer{text-align:center;padding:40px;background:#101116;color:#777;margin-top:35px}
+footer .logo{margin-bottom:12px}
+@media(max-width:900px){.movies{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){
+header{height:auto;padding:17px 4%;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px}
+nav{gap:13px}
+nav a{font-size:12px}
+.search{width:100%}
+.hero{height:390px;padding:7%}
+.hero h1{font-size:37px}
+.movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.movie img{height:210px}
+section{padding:25px 4%}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-left">
-    <a href="#" class="logo" onclick="resetAll()">
-      <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-        <path d="M7 5.5L23 14L7 22.5V5.5Z" fill="#1677ff"/>
-      </svg>
-      <div>NovaFlix<span>TR</span></div>
-    </a>
-    <nav>
-      <a href="#" class="active" onclick="resetAll()">Ana Sayfa</a>
-      <a href="#filmler" onclick="focusGenreSelect()">Kategoriler</a>
-      <a href="#filmler" onclick="setSort('En Yeniler', document.querySelectorAll('.sort-tab')[2])">
-        <span class="live-dot"></span>Canlı Yayın
-      </a>
-    </nav>
-  </div>
-
-  <div class="header-right">
-    <div class="search-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
-      </svg>
-      <input id="searchInput" class="search" type="search" placeholder="Film veya dizi ara..." oninput="renderMovies()">
-    </div>
-    <button class="login-btn" type="button" onclick="openInfoModal('Giriş Yap', 'NovaFlixTR üyelik ve senkronize izleme listesi modülü hazır.')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-        <polyline points="10 17 15 12 10 7"/>
-        <line x1="15" y1="12" x2="3" y2="12"/>
-      </svg>
-      <span>Giriş Yap</span>
-    </button>
-  </div>
+<div class="logo">NovaFlixTR</div>
+<nav>
+<a href="#">Ana Sayfa</a>
+<a href="#filmler">Filmler</a>
+<a href="#diziler">Diziler</a>
+</nav>
+<input class="search" id="search" placeholder="Film veya dizi ara...">
 </header>
 
-<main>
-  <section class="hero" aria-label="Öne Çıkan Yapım">
-    <img id="heroImg" class="hero-bg" alt="John Wick: Bölüm 3 – Parabellum">
-    <div class="hero-content">
-      <div class="hero-meta">
-        <span class="meta-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 6v12"/>
-          </svg>
-          Aksiyon/Gerilim
-        </span>
-        <span class="meta-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
-          </svg>
-          2019
-        </span>
-        <span class="meta-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-          </svg>
-          2sa 1dk
-        </span>
-        <span class="badge-4k">4K</span>
-      </div>
-      <h1>John Wick: Bölüm 3 – Parabellum</h1>
-      <div class="hero-actions">
-        <button class="btn-watch" type="button" onclick="openInfoModal('John Wick: Bölüm 3 – Parabellum', 'Aksiyon/Gerilim • 2019 • 2sa 1dk • 4K Ultra HD. Yüksek Şura tarafından başına ödül konulan John Wick, New York sokaklarında hayatta kalma mücadelesi verir.')">
-          ▶ İzle
-        </button>
-        <button id="heroListBtn" class="btn-list" type="button" onclick="toggleHeroList()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-          </svg>
-          <span id="heroListText">Listeye Ekle</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="filmler" aria-label="Film Kataloğu">
-    <div class="toolbar">
-      <div class="select-group">
-        <div class="select-wrap">
-          <select id="genreSelect" onchange="renderMovies()" aria-label="Tür seç">
-            <option value="Hepsi">Tüm Türler</option>
-            <option value="Aksiyon-Komedi">Aksiyon-Komedi</option>
-            <option value="Aksiyon-Macera">Aksiyon-Macera</option>
-            <option value="Bilim Kurgu">Bilim Kurgu</option>
-            <option value="Aksiyon">Aksiyon</option>
-            <option value="Savaş">Savaş</option>
-            <option value="Aksiyon-Fantastik">Aksiyon-Fantastik</option>
-            <option value="Suç-Drama">Suç-Drama</option>
-            <option value="Fantastik">Fantastik</option>
-          </select>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </div>
-
-        <div class="select-wrap">
-          <select id="yearSelect" onchange="renderMovies()" aria-label="Yıl seç">
-            <option value="Hepsi">Tüm Yıllar</option>
-            <option value="2023">2023</option>
-            <option value="2021">2021</option>
-            <option value="2018">2018</option>
-            <option value="2017">2017</option>
-            <option value="2014">2014</option>
-            <option value="2008">2008</option>
-            <option value="2006">2006</option>
-          </select>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="sort-tabs" role="tablist" aria-label="Sıralama">
-        <button class="sort-tab active" type="button" onclick="setSort('Öne Çıkanlar', this)">Öne Çıkanlar</button>
-        <button class="sort-tab" type="button" onclick="setSort('Popüler', this)">Popüler</button>
-        <button class="sort-tab" type="button" onclick="setSort('En Yeniler', this)">En Yeniler</button>
-      </div>
-    </div>
-
-    <div id="movieGrid" class="grid"></div>
-  </section>
-</main>
-
-<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-card">
-    <button class="modal-close" type="button" onclick="closeModal()" aria-label="Kapat">✕</button>
-    <img id="modalImg" class="modal-banner" alt="">
-    <div class="modal-body">
-      <div id="modalMeta" class="modal-meta"></div>
-      <h2 id="modalTitle"></h2>
-      <p id="modalDesc"></p>
-      <div class="modal-actions">
-        <button class="btn-watch" type="button" onclick="closeModal()">▶ Hemen İzle</button>
-        <button class="btn-list" type="button" onclick="closeModal()">Kapat</button>
-      </div>
-    </div>
-  </div>
+<div class="hero">
+<div class="hero-content">
+<div class="tag">NOVAFILXTR ORIGINAL</div>
+<h1>Sinema Dünyasını Keşfet</h1>
+<p>En sevdiğin filmleri ve dizileri keşfet. Popüler yapımları incele, yeni favorilerini bul.</p>
+<a class="btn" href="#filmler">Keşfet →</a>
+</div>
 </div>
 
+<section id="filmler">
+<div class="section-head"><h2>🎬 Popüler Filmler</h2></div>
+<div class="categories" id="categories">
+<button class="category active" data-filter="Tümü">Tümü</button>
+<button class="category" data-filter="Aksiyon">Aksiyon</button>
+<button class="category" data-filter="Bilim Kurgu">Bilim Kurgu</button>
+<button class="category" data-filter="Dram">Dram</button>
+</div>
+<div class="movies" id="movie-list"></div>
+</section>
+
+<section id="diziler">
+<div class="section-head"><h2>📺 Popüler Diziler</h2></div>
+<div class="movies" id="series-list"></div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<button class="close" id="close">×</button>
+<img id="modal-img" src="" alt="">
+<div class="modal-content">
+<h2 id="modal-title"></h2>
+<p id="modal-description"></p>
+<p id="modal-category"></p>
+</div>
+</div>
+</div>
+
+<footer>
+<div class="logo">NovaFlixTR</div>
+<p>Film ve dizi dünyasının yeni adresi.</p>
+<p style="margin-top:15px">© 2026 NovaFlixTR</p>
+</footer>
+
 <script>
-const movies = [
-  { id: 1, title: "Kırmızı Bildirim", genre: "Aksiyon-Komedi", year: 2021, pop: 92, palette: ["#1b1215", "#b91c1c", "#f8fafc"], tag: "RED NOTICE", summary: "Dünyanın en iyi FBI profilcisi ile iki rakip suçlunun küresel bir soygun sırasında yolları kesişir." },
-  { id: 2, title: "Örümcek Adam: eve dönüş", genre: "Aksiyon-Macera", year: 2017, pop: 95, palette: ["#0f294a", "#1d4ed8", "#ef4444"], tag: "SPIDER-MAN", summary: "Peter Parker, yeni kazandığı kimliğiyle kahramanlık yaparken kendi sınırlarını ve mentorunu test eder." },
-  { id: 3, title: "The Matrix Dirilişleri", genre: "Bilim Kurgu", year: 2021, pop: 84, palette: ["#0b1f1a", "#059669", "#a7f3d0"], tag: "MATRIX", summary: "Gerçeklik ile simülasyon arasındaki çizgi yeniden bulanıklaşırken Neo yeni bir uyanışa sürüklenir." },
-  { id: 4, title: "Ebediler", genre: "Aksiyon", year: 2021, pop: 81, palette: ["#2a180a", "#d97706", "#fde68a"], tag: "ETERNALS", summary: "Binlerce yıldır dünyayı koruyan ölümsüz kahramanlar, insanlığı tehdit eden kadim düşmana karşı birleşir." },
-  { id: 5, title: "Dune: Bölüm Bir", genre: "Bilim Kurgu", year: 2021, pop: 96, palette: ["#2c1d10", "#c27838", "#fed7aa"], tag: "DUNE", summary: "Paul Atreides, evrenin en değerli maddesinin bulunduğu çöl gezegeni Arrakis'te kaderiyle yüzleşir." },
-  { id: 6, title: "1917", genre: "Savaş", year: 2021, pop: 91, palette: ["#121824", "#475569", "#e2e8f0"], tag: "1917", summary: "Birinci Dünya Savaşı'nda iki genç asker, yüzlerce askeri kurtarmak için düşman hatlarının derinliklerine ilerler." },
-  { id: 7, title: "Shang-Chi ve On Halka Efsanesi", genre: "Aksiyon-Fantastik", year: 2021, pop: 88, palette: ["#111c33", "#dc2626", "#f59e0b"], tag: "SHANG-CHI", summary: "Shang-Chi, geride bıraktığını sandığı gizli örgütün ağına çekilirken kendi mirasıyla yüzleşmek zorunda kalır." },
-  { id: 8, title: "Casino Royale", genre: "Aksiyon", year: 2006, pop: 89, palette: ["#0b1320", "#1e3a8a", "#93c5fd"], tag: "007", summary: "İlk görevine çıkan James Bond, yüksek bahisli bir poker masasında terör finansörünü alt etmeye çalışır." },
-  { id: 9, title: "Kara Şövalye", genre: "Suç-Drama", year: 2008, pop: 99, palette: ["#090d16", "#f97316", "#38bdf8"], tag: "THE DARK KNIGHT", summary: "Batman ve Komiser Gordon, Gotham'ı kaosa sürükleyen Joker'e karşı şehrin ruhu için mücadele eder." },
-  { id: 10, title: "Black Panther", genre: "Aksiyon", year: 2018, pop: 93, palette: ["#141029", "#7c3aed", "#c4b5fd"], tag: "WAKANDA", summary: "T'Challa, teknolojik olarak ileri Wakanda tahtına geçerken ülkesini içeride ve dışarıda sarsan krizlerle karşılaşır." },
-  { id: 11, title: "Venom", genre: "Aksiyon", year: 2018, pop: 86, palette: ["#090c12", "#334155", "#f8fafc"], tag: "VENOM", summary: "Gazeteci Eddie Brock, bedenini ele geçiren uzaylı simbiyoz ile birlikte yeni ve tehlikeli bir güce dönüşür." },
-  { id: 12, title: "Yüzüklerin Efendisi: Kralın Dönüşü", genre: "Fantastik", year: 2023, pop: 98, palette: ["#1c150c", "#ca8a04", "#fef08a"], tag: "RETURN OF THE KING", summary: "Orta Dünya'nın kaderi son büyük savaşta belirlenirken Tek Yüzük Kıyamet Dağı'na ulaştırılmaya çalışılır." },
-  { id: 13, title: "Özel Operasyon: Kurtarma", genre: "Aksiyon", year: 2023, pop: 83, palette: ["#121c18", "#2563eb", "#cbd5e1"], tag: "EXTRACTION", summary: "Özel kuvvet ekibi, zamanla yarışan yüksek riskli bir kurtarma operasyonunda sınırları zorlar." },
-  { id: 14, title: "Interstellar", genre: "Bilim Kurgu", year: 2014, pop: 97, palette: ["#0a101d", "#0284c7", "#e0f2fe"], tag: "INTERSTELLAR", summary: "İnsanlığın geleceği tehlikeye girince bir grup kaşif, yeni yaşanabilir dünyalar bulmak için solucan deliğinden geçer." }
+const films=[
+["Oppenheimer","Dram","8.3","8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg","Dünyanın tarihini değiştiren bilimsel bir keşfin ve onun sonuçlarının hikâyesi."],
+["The Dark Knight","Aksiyon","9.0","qJ2tW6WMUDux911r6m7haRef0WH.jpg","Gotham şehrinde adalet ve suç arasındaki mücadele."],
+["Dune","Bilim Kurgu","8.0","d5NXSklXo0qyIYkgV94XAgMIckC.jpg","Uzak bir gezegende geçen büyük bir mücadele."],
+["Interstellar","Bilim Kurgu","8.7","gEU2QniE6E77NI6lCU6MxlNBvIx.jpg","İnsanlığın geleceği için uzayda yapılan bir yolculuk."],
+["Inception","Aksiyon","8.8","oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg","Rüyalar ve gerçeklik arasında geçen bir macera."]
 ];
+const series=[
+["Breaking Bad","Dram","9.5","ggFHVNu6YYI5L9pCfOacjizRGt.jpg","Bir kimya öğretmeninin hayatını değiştiren olaylar."],
+["Game of Thrones","Fantastik","9.2","1XS1oqL89opfnbLl8WnZY1O1uJx.jpg","Taht mücadeleleri ve büyük krallıkların hikâyesi."],
+["La Casa de Papel","Suç","8.2","reEMJA1uzscCbkpeRJeTT2bjqUp.jpg","Büyük bir soygun için bir araya gelen ekip."],
+["Stranger Things","Bilim Kurgu","8.7","49WJfeN0moxb9IPfGn8AIqMGskD.jpg","Gizemli olaylarla karşılaşan bir grup arkadaş."]
+];
+const image=p=>"https://image.tmdb.org/t/p/w500/"+p;
+function card(item){
+return `<article class="movie" data-title="${item[0].toLowerCase()}">
+<img src="${image(item[3])}" alt="${item[0]}" loading="lazy">
+<div class="movie-info"><h3>${item[0]}</h3><p>${item[1]}</p><div class="rating">★ ${item[2]} / 10</div></div>
+</article>`;
+}
+function show(list,target){
+document.getElementById(target).innerHTML=list.length?list.map(card).join(""):'<p class="empty">Sonuç bulunamadı.</p>';
+}
+show(films,"movie-list");
+show(series,"series-list");
 
-let currentSort = "Öne Çıkanlar";
-let heroSaved = false;
-
-function makePosterDataUrl(title, tag, palette, isHero = false) {
-  const c = document.createElement("canvas");
-  c.width = isHero ? 1400 : 420;
-  c.height = isHero ? 500 : 630;
-  const ctx = c.getContext("2d");
-
-  const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
-  grad.addColorStop(0, palette[0]);
-  grad.addColorStop(0.55, palette[1]);
-  grad.addColorStop(1, "#050912");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, c.width, c.height);
-
-  // Subtle geometric accents
-  ctx.globalAlpha = 0.16;
-  ctx.fillStyle = palette[2];
-  ctx.beginPath();
-  ctx.arc(c.width * 0.72, c.height * 0.35, isHero ? 220 : 130, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.globalAlpha = 0.08;
-  ctx.fillRect(0, c.height * 0.62, c.width, 4);
-  ctx.globalAlpha = 1;
-
-  if (isHero) {
-    // Stylized silhouette motif on the right
-    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
-    ctx.beginPath();
-    ctx.arc(c.width * 0.56, c.height * 0.34, 62, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.roundRect(c.width * 0.49, c.height * 0.49, 200, 260, 32);
-    ctx.fill();
-  } else {
-    ctx.fillStyle = "rgba(255,255,255,0.14)";
-    ctx.font = "800 22px Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(tag, c.width / 2, c.height * 0.24);
-
-    ctx.fillStyle = "rgba(255,255,255,0.92)";
-    ctx.font = "800 28px Arial, sans-serif";
-    const words = title.split(" ");
-    let line = "";
-    let y = c.height * 0.68;
-    for (const w of words) {
-      const test = line ? line + " " + w : w;
-      if (ctx.measureText(test).width > c.width - 48) {
-        ctx.fillText(line, c.width / 2, y);
-        line = w;
-        y += 34;
-      } else {
-        li
+let active="Tümü";
+function filterFilms(){
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=films.filter(x=>(active==="Tümü"||x[1]===active)&&x[0].toLowerCase().includes(q));
+show(filtered,"movie-list");
+let filteredSeries=series.filter(x=>x[0].toLowerCase().includes(q));
+show(filteredSeries,"series-list");
+}
+document.getElementById("search").addEventListener("input",filterFilms);
+document.querySelectorAll(".category").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+active=button.dataset.filter;
+filterFilms();
+});
+});
+document.addEventListener("click",e=>{
+let item=e.target.closest(".movie");
+if(!item)return;
+let data=[...films,...series].find(x=>x[0].toLowerCase()===item.dataset.title);
+if(!data)return;
+document.getElementById("modal-img").src=image(data[3]);
+document.getElementById("modal-title").textContent=data[0];
+document.getElementById("modal-description").textContent=data[4];
+document.getElementById("modal-category").textContent="Kategori: "+data[1]+" | Puan: "+data[2];
+document.getElementById("modal").style.display="flex";
+});
+document.getElementById("close").onclick=()=>document.getElementById("modal").style.display="none";
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.style.display="none"};
+</script>
+</body>
+</html>  
