@@ -1,102 +1,232 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NovaFlixTR | Film ve Dizi Dünyası</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaFlixTR - Film ve Dizi İzle</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--red:#e50914;--bg:#101014;--panel:#1b1b22;--text:#fff;--muted:#aaa}
+:root{
+--bg:#101c35;
+--panel:#172945;
+--card:#1c304f;
+--red:#a51c37;
+--red2:#c52a46;
+--text:#fff;
+--muted:#aebbd0;
+--line:#304563;
+}
+*{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{height:75px;background:#09090c;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:50;border-bottom:1px solid #292930}
-.logo{font-size:27px;font-weight:900;color:var(--red)}
-.logo span{color:white}
-nav{display:flex;gap:25px}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--red)}
-.hero{min-height:430px;display:flex;align-items:center;padding:50px 7%;background:linear-gradient(90deg,#08080a 5%,rgba(8,8,10,.85) 45%,rgba(8,8,10,.1)),url('https://image.tmdb.org/t/p/original/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg') center 30%/cover}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+background:#142440;
+border-bottom:2px solid #792039;
+position:sticky;top:0;z-index:50;
+box-shadow:0 4px 15px #080f20;
+}
+.top{
+height:72px;padding:0 5%;
+display:flex;align-items:center;gap:30px;
+}
+.logo{font-size:27px;font-weight:900;white-space:nowrap}
+.logo span{color:#e13a54}
+.searchbox{flex:1;max-width:550px}
+.searchbox input{
+width:100%;padding:13px 17px;
+background:#0e1b32;border:1px solid #3a506e;
+border-radius:5px;color:white;outline:none;
+}
+.searchbox input:focus{border-color:#b32640}
+.account{display:flex;gap:9px;margin-left:auto}
+.btn{
+background:var(--red);color:white;border:0;
+padding:11px 18px;border-radius:5px;font-weight:bold;
+}
+.btn:hover{background:var(--red2)}
+.btn.secondary{background:#293e5c}
+.nav{
+display:flex;gap:28px;padding:14px 5%;
+background:#192d4a;border-top:1px solid #304563;
+overflow-x:auto;white-space:nowrap;
+}
+.nav a{font-size:14px;color:#d4deed}
+.nav a:hover{color:#ed536b}
+.container{max-width:1450px;margin:auto;padding:25px 5%}
+.hero{
+min-height:390px;border-radius:9px;overflow:hidden;
+display:flex;align-items:center;padding:45px;
+background:linear-gradient(90deg,#101c35 5%,#101c35e8 45%,#101c3533),url('https://image.tmdb.org/t/p/original/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg') center 30%/cover;
+border:1px solid #304563;
+}
 .hero-content{max-width:520px}
-.hero-tag{color:var(--red);font-weight:bold;margin-bottom:15px}
-.hero h1{font-size:55px;margin-bottom:15px}
-.hero p{color:#ddd;line-height:1.7;margin-bottom:23px}
-.btn{background:var(--red);border:0;color:white;padding:13px 22px;border-radius:5px;font-weight:bold;cursor:pointer}
-.btn:hover{background:#b00610}
-.container{padding:35px 6%}
-.section-title{font-size:23px;margin-bottom:22px;border-left:4px solid var(--red);padding-left:12px}
-.search-area{margin-bottom:25px}
-.search{width:100%;max-width:450px;padding:14px 16px;border-radius:6px;border:1px solid #393943;background:#202027;color:white;outline:none;font-size:15px}
-.search:focus{border-color:var(--red)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.filters button{background:#25252d;border:0;color:#ddd;padding:10px 17px;border-radius:5px;cursor:pointer}
-.filters button.active,.filters button:hover{background:var(--red);color:white}
-.movie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:22px}
-.card{background:var(--panel);border-radius:8px;overflow:hidden;cursor:pointer;transition:.25s;position:relative}
-.card:hover{transform:translateY(-6px);box-shadow:0 10px 25px #0008}
-.poster{width:100%;height:250px;object-fit:cover;display:block;background:#292930}
-.card-info{padding:13px}
-.card-info h3{font-size:15px;margin-bottom:8px}
-.meta{font-size:12px;color:var(--muted)}
-.rating{color:#ffc107;font-size:13px;margin-top:9px}
-.favorite-btn{position:absolute;top:10px;right:10px;border:0;background:#111d;color:white;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
-.favorite-btn.active{color:#ff3545}
-.empty{color:#aaa;padding:15px 0}
-footer{background:#09090c;text-align:center;padding:30px;color:#888;margin-top:40px}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:100;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:#1b1b22;width:100%;max-width:720px;border-radius:12px;overflow:hidden;position:relative;max-height:90vh;overflow-y:auto}
-.modal-poster{width:100%;height:300px;object-fit:cover}
-.modal-content{padding:25px}
-.modal-content h2{font-size:28px;margin-bottom:10px}
-.modal-content p{color:#ccc;line-height:1.7;margin:15px 0}
-.close{position:absolute;right:15px;top:15px;background:var(--red);color:white;border:0;border-radius:5px;padding:10px 14px;cursor:pointer}
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
-.secondary{background:#333}
+.hero small{color:#e84a62;font-weight:bold}
+.hero h1{font-size:49px;margin:15px 0}
+.hero p{line-height:1.8;color:#d1dced}
+.hero .btn{margin-top:22px}
+.section{margin-top:35px}
+.section-head{
+display:flex;align-items:center;justify-content:space-between;
+border-left:4px solid var(--red);padding-left:13px;
+margin-bottom:20px;
+}
+.section-head h2{font-size:21px}
+.section-head span{color:#aebbd0;font-size:12px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.filters button{
+padding:9px 15px;background:#203755;color:#dbe4f1;
+border:1px solid #354e70;border-radius:4px;
+}
+.filters button.active,.filters button:hover{
+background:var(--red);border-color:var(--red);color:white
+}
+.grid{
+display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+gap:17px;
+}
+.card{
+background:var(--panel);border:1px solid #263e5d;
+border-radius:6px;overflow:hidden;position:relative;
+cursor:pointer;transition:.2s;min-width:0;
+}
+.card:hover{transform:translateY(-5px);border-color:#b52b45}
+.poster{
+width:100%;aspect-ratio:2/3;object-fit:cover;
+display:block;background:#253d5c;
+}
+.card-info{padding:11px}
+.card-info h3{
+font-size:14px;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis;margin-bottom:8px
+}
+.meta{font-size:11px;color:var(--muted)}
+.rating{color:#ffc34a;font-size:12px;margin-top:8px}
+.heart{
+position:absolute;top:8px;right:8px;
+width:33px;height:33px;border-radius:50%;
+border:0;background:#101c35e8;color:white;font-size:19px
+}
+.heart.active{color:#ff4564}
+.tag{
+position:absolute;top:8px;left:8px;
+background:#9f2039;padding:5px 7px;
+font-size:10px;border-radius:3px
+}
+.empty{color:var(--muted);padding:20px}
+.page{display:none}
+.page.active{display:block}
+.detail-layout{
+display:grid;grid-template-columns:270px 1fr;
+gap:30px;margin-top:15px
+}
+.detail-poster{width:100%;border-radius:8px;border:1px solid var(--line)}
+.detail-info h1{font-size:34px;margin-bottom:12px}
+.detail-info p{color:#ccd7e6;line-height:1.8;margin:15px 0}
+.detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}
+.pill{background:#243b5c;padding:9px 12px;border-radius:4px;font-size:12px}
+.player{
+background:#080f1e;border:1px solid #354b69;
+border-radius:8px;min-height:350px;
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;text-align:center;padding:25px;
+}
+.player-icon{font-size:55px;color:#d22c49;margin-bottom:15px}
+.player p{color:#aebbd0}
+.player input{margin-top:15px;max-width:100%;color:white}
+.login-wrap{
+min-height:65vh;display:flex;align-items:center;
+justify-content:center;padding:35px 15px;
+}
+.login-box{
+width:100%;max-width:430px;background:#192d4a;
+padding:35px;border:1px solid #3b506e;border-radius:9px;
+box-shadow:0 15px 40px #080f2055;
+}
+.login-box h2{text-align:center;margin-bottom:10px}
+.login-box .sub{text-align:center;color:#aebbd0;margin-bottom:25px;font-size:13px}
+.login-box label{display:block;margin:15px 0 7px;font-size:13px}
+.login-box input{
+width:100%;padding:13px;background:#0e1b32;
+border:1px solid #405574;border-radius:5px;color:white;
+}
+.login-box .btn{width:100%;margin-top:20px}
+.login-box .switch{text-align:center;margin-top:20px;font-size:13px;color:#c3cee0}
+.switch a{color:#ed526a}
+.profile{background:#192d4a;padding:25px;border-radius:8px}
+footer{
+margin-top:50px;background:#142440;
+border-top:2px solid #792039;padding:35px 5%;
+text-align:center;color:#aebbd0;
+}
+footer .logo{margin-bottom:12px}
+footer p{font-size:13px;line-height:1.8}
+.toast{
+position:fixed;bottom:25px;right:25px;z-index:200;
+background:#203957;border:1px solid #496281;
+padding:14px 20px;border-radius:6px;display:none;
+}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:650px){
- header{height:auto;padding:17px 5%;flex-wrap:wrap;gap:15px}
- .logo{font-size:23px}
- nav{gap:13px;flex-wrap:wrap}
- nav a{font-size:12px}
- .hero{min-height:350px;padding:35px 6%;background-position:center}
- .hero h1{font-size:38px}
- .container{padding:28px 5%}
- .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
- .poster{height:220px}
- .card-info{padding:10px}
- .card-info h3{font-size:13px}
+.top{height:auto;padding:14px 4%;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px}
+.searchbox{order:3;flex-basis:100%;max-width:none}
+.account{gap:5px}
+.account .btn{padding:9px;font-size:12px}
+.nav{gap:20px;padding:13px 4%}
+.container{padding:20px 4%}
+.hero{min-height:310px;padding:25px;background-position:center}
+.hero h1{font-size:35px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card-info{padding:9px}
+.card-info h3{font-size:12px}
+.detail-layout{grid-template-columns:115px 1fr;gap:15px}
+.detail-info h1{font-size:23px}
+.player{min-height:230px}
+.login-box{padding:25px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">Nova<span>FlixTR</span></div>
-<nav>
-<a href="#anasayfa">Ana Sayfa</a>
-<a href="#filmler">Filmler</a>
-<a href="#diziler">Diziler</a>
-<a href="#favoriler">Favorilerim</a>
-</nav>
-</header>
-
-<section class="hero" id="anasayfa">
-<div class="hero-content">
-<div class="hero-tag">★ HAFTANIN ÖNE ÇIKANI</div>
-<h1>John Wick</h1>
-<p>Geçmişini geride bıraktığını düşünen eski bir tetikçinin hayatı, beklenmedik olaylarla yeniden değişir.</p>
-<button class="btn" onclick="openDetail('movie',0)">Filmi Keşfet</button>
+<div class="top">
+<a class="logo" href="#" onclick="showPage('home')">Nova<span>FlixTR</span></a>
+<div class="searchbox">
+<input id="search" placeholder="Film, dizi veya oyuncu ara..." oninput="render()">
 </div>
-</section>
+<div class="account" id="account">
+<button class="btn secondary" onclick="showPage('login')">Giriş Yap</button>
+<button class="btn" onclick="showPage('register')">Üye Ol</button>
+</div>
+</div>
+<div class="nav">
+<a href="#" onclick="showPage('home')">Ana Sayfa</a>
+<a href="#films" onclick="showPage('home')">Filmler</a>
+<a href="#series" onclick="showPage('home')">Diziler</a>
+<a href="#" onclick="showPage('favorites')">Favorilerim</a>
+<a href="#" onclick="showPage('profile')">Hesabım</a>
+</div>
+</header>
 
 <main class="container">
 
-<section id="filmler">
-<h2 class="section-title">🎬 Film Koleksiyonu</h2>
-
-<div class="search-area">
-<input class="search" id="search" type="search" placeholder="Film veya dizi ara..." oninput="renderAll()">
+<!-- ANA SAYFA -->
+<div id="home" class="page active">
+<section class="hero">
+<div class="hero-content">
+<small>★ HAFTANIN ÖNE ÇIKANI</small>
+<h1>John Wick</h1>
+<p>Geçmişini geride bıraktığını düşünen eski bir tetikçinin hayatı beklenmedik olaylarla yeniden değişir.</p>
+<button class="btn" onclick="openFilm(0)">Filmi İncele ▶</button>
 </div>
+</section>
 
+<section class="section" id="films">
+<div class="section-head">
+<h2>🎬 Popüler Filmler</h2><span>NovaFlixTR</span>
+</div>
 <div class="filters">
 <button class="active" onclick="setFilter('Tümü',this)">Tümü</button>
 <button onclick="setFilter('Aksiyon',this)">Aksiyon</button>
@@ -104,49 +234,109 @@ footer{background:#09090c;text-align:center;padding:30px;color:#888;margin-top:4
 <button onclick="setFilter('Dram',this)">Dram</button>
 <button onclick="setFilter('Macera',this)">Macera</button>
 </div>
-
-<div class="movie-grid" id="movieGrid"></div>
+<div class="grid" id="movieGrid"></div>
 </section>
 
-<section style="margin-top:55px" id="yakinda">
-<h2 class="section-title">🍿 Yakında Gelecek Filmler</h2>
-<div class="movie-grid" id="upcomingGrid"></div>
+<section class="section">
+<div class="section-head"><h2>🍿 Öne Çıkanlar</h2></div>
+<div class="grid" id="featuredGrid"></div>
 </section>
 
-<section style="margin-top:55px" id="diziler">
-<h2 class="section-title">📺 Popüler Diziler</h2>
-<div class="movie-grid" id="seriesGrid"></div>
+<section class="section" id="series">
+<div class="section-head"><h2>📺 Popüler Diziler</h2></div>
+<div class="grid" id="seriesGrid"></div>
 </section>
+</div>
 
-<section style="margin-top:55px" id="favoriler">
-<h2 class="section-title">❤️ Favorilerim</h2>
-<div class="movie-grid" id="favoriteGrid"></div>
-</section>
-
-</main>
-
-<div class="modal" id="modal" onclick="if(event.target===this)closeDetail()">
-<div class="modal-box">
-<button class="close" onclick="closeDetail()">✕ Kapat</button>
-<img class="modal-poster" id="detailPoster" src="" alt="">
-<div class="modal-content">
-<h2 id="detailTitle"></h2>
+<!-- FİLM DETAY -->
+<div id="detail" class="page">
+<button class="btn secondary" onclick="showPage('home')">← Ana Sayfaya Dön</button>
+<div class="detail-layout">
+<div><img id="detailPoster" class="detail-poster" src="" alt=""></div>
+<div class="detail-info">
+<h1 id="detailTitle"></h1>
 <div class="rating" id="detailRating"></div>
+<div class="detail-meta" id="detailMeta"></div>
 <p id="detailDescription"></p>
-<p id="detailMeta"></p>
-<div class="modal-actions">
-<button class="btn" id="detailFavorite">♡ Favorilere Ekle</button>
-<button class="btn secondary" id="trailerButton">Fragman Ara</button>
+<button class="btn" id="favDetail">♡ Favorilere Ekle</button>
+</div>
+</div>
+
+<section class="section">
+<div class="section-head"><h2>▶ İzleme Alanı</h2></div>
+<div class="player">
+<div class="player-icon">▶</div>
+<h2>Film Oynatıcı</h2>
+<p>Bu alana yayınlama hakkına sahip olduğun video bağlantısını ekleyebilirsin.</p>
+<input type="url" id="videoUrl" placeholder="Video URL adresi">
+<button class="btn" style="margin-top:15px" onclick="playVideo()">Videoyu Aç</button>
+<video id="videoPlayer" controls style="display:none;width:100%;margin-top:20px;max-height:450px"></video>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><h2>🎞 Fragman</h2></div>
+<button class="btn secondary" id="trailer">YouTube'da Fragmanı Ara</button>
+</section>
+</div>
+
+<!-- FAVORİLER -->
+<div id="favorites" class="page">
+<div class="section-head"><h2>❤️ Favorilerim</h2></div>
+<div class="grid" id="favoriteGrid"></div>
+</div>
+
+<!-- GİRİŞ -->
+<div id="login" class="page">
+<div class="login-wrap">
+<div class="login-box">
+<h2>NovaFlixTR</h2>
+<p class="sub">Hesabına giriş yap</p>
+<label>E-posta adresi</label>
+<input id="loginEmail" type="email" placeholder="ornek@mail.com">
+<label>Şifre</label>
+<input id="loginPass" type="password" placeholder="Şifren">
+<button class="btn" onclick="login()">Giriş Yap</button>
+<p class="switch">Hesabın yok mu? <a href="#" onclick="showPage('register')">Üye Ol</a></p>
 </div>
 </div>
 </div>
+
+<!-- KAYIT -->
+<div id="register" class="page">
+<div class="login-wrap">
+<div class="login-box">
+<h2>Aramıza Katıl!</h2>
+<p class="sub">Ücretsiz hesabını oluştur</p>
+<label>Adın</label>
+<input id="regName" placeholder="Adın">
+<label>E-posta adresi</label>
+<input id="regEmail" type="email" placeholder="ornek@mail.com">
+<label>Şifre</label>
+<input id="regPass" type="password" placeholder="En az 6 karakter">
+<button class="btn" onclick="register()">Hesap Oluştur</button>
+<p class="switch">Zaten üye misin? <a href="#" onclick="showPage('login')">Giriş Yap</a></p>
 </div>
+</div>
+</div>
+
+<!-- PROFİL -->
+<div id="profile" class="page">
+<div class="section-head"><h2>👤 Hesabım</h2></div>
+<div class="profile">
+<h2 id="profileName">Misafir</h2>
+<p id="profileEmail" style="color:#aebbd0;margin:15px 0"></p>
+<button class="btn" onclick="logout()">Çıkış Yap</button>
+</div>
+</div>
+</main>
 
 <footer>
 <div class="logo">Nova<span>FlixTR</span></div>
-<p style="margin-top:12px">Film ve dizi dünyasına hoş geldin.</p>
-<p style="margin-top:10px">© 2026 NovaFlixTR</p>
+<p>Film ve dizi dünyasına hoş geldin.</p>
+<p>© 2026 NovaFlixTR</p>
 </footer>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const movies=[
@@ -160,13 +350,8 @@ const movies=[
 {name:"Titanic",genre:"Dram",rating:"7.9",year:1997,poster:"https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",description:"Titanic gemisinde yaşanan unutulmaz bir aşk hikâyesi.",director:"James Cameron"},
 {name:"Jurassic World",genre:"Macera",rating:"6.9",year:2015,poster:"https://image.tmdb.org/t/p/w500/rhr4y79GpxQF9IsfJItRXVaoGs4.jpg",description:"Dinozorlarla dolu bir parkta yaşanan macera.",director:"Colin Trevorrow"},
 {name:"Gladiator",genre:"Macera",rating:"8.5",year:2000,poster:"https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",description:"İntikam ve adalet arayan bir Roma generalinin hikâyesi.",director:"Ridley Scott"},
-{name:"The Matrix",genre:"Bilim Kurgu",rating:"8.7",year:1999,poster:"https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",description:"Gerçeklik hakkındaki bildiklerini sorgulayan bir bilgisayar programcısı.",director:"Lana ve Lilly Wachowski"},
+{name:"The Matrix",genre:"Bilim Kurgu",rating:"8.7",year:1999,poster:"https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",description:"Gerçeklik hakkındaki bildiklerini sorgulayan bir bilgisayar programcısı.",director:"Wachowski Kardeşler"},
 {name:"The Batman",genre:"Aksiyon",rating:"7.8",year:2022,poster:"https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",description:"Batman, Gotham'da gizemli bir suçlunun izini sürer.",director:"Matt Reeves"}
-];
-
-const upcoming=[
-{name:"Dune: Part Two",genre:"Bilim Kurgu",rating:"8.5",year:2024,poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",description:"Arrakis'te devam eden büyük mücadele.",director:"Denis Villeneuve"},
-{name:"Deadpool & Wolverine",genre:"Aksiyon",rating:"7.6",year:2024,poster:"https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",description:"İki kahramanın sıra dışı macerası.",director:"Shawn Levy"}
 ];
 
 const series=[
@@ -177,99 +362,162 @@ const series=[
 ];
 
 let filter="Tümü";
-let favorites=[];
-let activeItem=null;
+let favorites=JSON.parse(localStorage.getItem("novaFav")||"[]");
+let current=null;
+let user=JSON.parse(localStorage.getItem("novaUser")||"null");
 
-try{
-favorites=JSON.parse(localStorage.getItem("novaflix_favorites")||"[]");
-if(!Array.isArray(favorites))favorites=[];
-}catch(e){favorites=[];}
+function toast(message){
+const t=document.getElementById("toast");
+t.textContent=message;t.style.display="block";
+setTimeout(()=>t.style.display="none",2500);
+}
 
-function makeCard(item,type,index){
-const key=type+"-"+index;
-const active=favorites.includes(key);
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+if(id==="favorites")renderFavorites();
+if(id==="profile")updateAccount();
+}
+
+function setFilter(value,btn){
+filter=value;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
+}
+
+function card(item,type,index){
+let key=type+"-"+index;
+let active=favorites.includes(key);
 return `
-<article class="card" onclick="openDetail('${type}',${index})">
-<img class="poster" src="${item.poster}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/400x600/202027/ffffff?text=NovaFlixTR'">
-<button class="favorite-btn ${active?'active':''}" onclick="event.stopPropagation();toggleFavorite('${key}')">${active?'♥':'♡'}</button>
+<article class="card" onclick="openFilm(${index},'${type}')">
+<span class="tag">${item.genre}</span>
+<button class="heart ${active?'active':''}" onclick="event.stopPropagation();toggleFav('${key}')">${active?'♥':'♡'}</button>
+<img class="poster" loading="lazy" src="${item.poster}" alt="${item.name}" onerror="this.src='https://placehold.co/400x600/203859/ffffff?text=NovaFlixTR'">
 <div class="card-info">
 <h3>${item.name}</h3>
 <div class="meta">${item.year} • ${item.genre}</div>
 <div class="rating">★ ${item.rating}/10</div>
-</div>
-</article>`;
+</div></article>`;
 }
 
-function renderAll(){
-const q=document.getElementById("search").value.toLocaleLowerCase("tr");
-const filtered=movies.filter((m,i)=>
-(filter==="Tümü"||m.genre===filter)&&m.name.toLocaleLowerCase("tr").includes(q));
-document.getElementById("movieGrid").innerHTML=filtered.map(m=>makeCard(m,"movie",movies.indexOf(m))).join("")||'<p class="empty">Film bulunamadı.</p>';
-
-document.getElementById("upcomingGrid").innerHTML=upcoming.map((m,i)=>makeCard(m,"upcoming",i)).join("");
-document.getElementById("seriesGrid").innerHTML=series.filter(m=>m.name.toLocaleLowerCase("tr").includes(q)).map(m=>makeCard(m,"series",series.indexOf(m))).join("")||'<p class="empty">Dizi bulunamadı.</p>';
-
-const favItems=favorites.map(key=>{
-const [type,index]=key.split("-");
-const list=type==="movie"?movies:type==="series"?series:upcoming;
-return list[Number(index)]?makeCard(list[Number(index)],type,Number(index)):"";
-}).join("");
-document.getElementById("favoriteGrid").innerHTML=favItems||'<p class="empty">Henüz favori eklemedin.</p>';
+function render(){
+let q=document.getElementById("search").value.toLocaleLowerCase("tr");
+let list=movies.map((m,i)=>({m,i})).filter(x=>(filter==="Tümü"||x.m.genre===filter)&&x.m.name.toLocaleLowerCase("tr").includes(q));
+document.getElementById("movieGrid").innerHTML=list.map(x=>card(x.m,"movie",x.i)).join("")||'<p class="empty">Film bulunamadı.</p>';
+document.getElementById("featuredGrid").innerHTML=movies.slice(4,10).map((m,i)=>card(m,"movie",i+4)).join("");
+document.getElementById("seriesGrid").innerHTML=series.map((m,i)=>card(m,"series",i)).join("");
 }
 
-function setFilter(value,button){
-filter=value;
-document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-renderAll();
-}
+function getItem(type,index){return type==="series"?series[index]:movies[index]}
 
-function getItem(type,index){
-const list=type==="movie"?movies:type==="series"?series:upcoming;
-return list[index];
-}
-
-function openDetail(type,index){
-const item=getItem(type,index);
+function openFilm(index,type="movie"){
+let item=getItem(type,index);
 if(!item)return;
-activeItem=type+"-"+index;
+current={type,index};
 document.getElementById("detailPoster").src=item.poster;
 document.getElementById("detailTitle").textContent=item.name;
 document.getElementById("detailRating").textContent="★ "+item.rating+" / 10";
+document.getElementById("detailMeta").innerHTML=
+`<span class="pill">${item.year}</span><span class="pill">${item.genre}</span><span class="pill">${item.director}</span>`;
 document.getElementById("detailDescription").textContent=item.description;
-document.getElementById("detailMeta").textContent="Yıl: "+item.year+" | Tür: "+item.genre+" | Yönetmen: "+item.director;
-updateDetailFavorite();
-document.getElementById("trailerButton").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(item.name+" fragman"),"_blank");
-document.getElementById("modal").style.display="flex";
+updateFavButton();
+document.getElementById("trailer").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(item.name+" fragman"),"_blank");
+document.getElementById("videoPlayer").style.display="none";
+document.getElementById("videoUrl").value="";
+showPage("detail");
 }
 
-function closeDetail(){
-document.getElementById("modal").style.display="none";
+function toggleFav(key){
+if(favorites.includes(key))favorites=favorites.filter(x=>x!==key);
+else favorites.push(key);
+localStorage.setItem("novaFav",JSON.stringify(favorites));
+render();renderFavorites();
+updateFavButton();
 }
 
-function toggleFavorite(key){
-if(favorites.includes(key)){
-favorites=favorites.filter(x=>x!==key);
+function renderFavorites(){
+let html=favorites.map(key=>{
+let [type,index]=key.split("-");
+let item=getItem(type,Number(index));
+return item?card(item,type,Number(index)):"";
+}).join("");
+document.getElementById("favoriteGrid").innerHTML=html||'<p class="empty">Henüz favori eklemedin.</p>';
+}
+
+function updateFavButton(){
+if(!current)return;
+let key=current.type+"-"+current.index;
+let active=favorites.includes(key);
+let b=document.getElementById("favDetail");
+b.textContent=active?"♥ Favorilerden Çıkar":"♡ Favorilere Ekle";
+b.onclick=()=>toggleFav(key);
+}
+
+function playVideo(){
+let url=document.getElementById("videoUrl").value.trim();
+if(!url){toast("Önce video bağlantısı gir.");return}
+try{
+let parsed=new URL(url);
+if(!["http:","https:"].includes(parsed.protocol))throw Error();
+let video=document.getElementById("videoPlayer");
+video.src=parsed.href;video.style.display="block";
+video.play().catch(()=>toast("Video oynatmak için oynat düğmesine bas."));
+}catch(e){toast("Geçerli bir video bağlantısı gir.");}
+}
+
+function register(){
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim();
+let pass=document.getElementById("regPass").value;
+if(!name||!email||pass.length<6){toast("Bilgileri kontrol et. Şifre en az 6 karakter olmalı.");return}
+let users=JSON.parse(localStorage.getItem("novaUsers")||"[]");
+if(users.some(x=>x.email===email)){toast("Bu e-posta zaten kayıtlı.");return}
+users.push({name,email,pass});
+localStorage.setItem("novaUsers",JSON.stringify(users));
+user={name,email};
+localStorage.setItem("novaUser",JSON.stringify(user));
+updateAccount();showPage("home");toast("Hesabın oluşturuldu!");
+}
+
+function login(){
+let email=document.getElementById("loginEmail").value.trim();
+let pass=document.getElementById("loginPass").value;
+let users=JSON.parse(localStorage.getItem("novaUsers")||"[]");
+let found=users.find(x=>x.email===email&&x.pass===pass);
+if(!found){toast("E-posta veya şifre hatalı.");return}
+user={name:found.name,email:found.email};
+localStorage.setItem("novaUser",JSON.stringify(user));
+updateAccount();showPage("home");toast("Giriş başarılı!");
+}
+
+function logout(){
+user=null;localStorage.removeItem("novaUser");
+updateAccount();showPage("home");toast("Çıkış yapıldı.");
+}
+
+function updateAccount(){
+let el=document.getElementById("account");
+if(user){
+el.innerHTML=`<button class="btn secondary" onclick="showPage('profile')">👤 ${escapeHTML(user.name)}</button><button class="btn" onclick="logout()">Çıkış</button>`;
+document.getElementById("profileName").textContent=user.name;
+document.getElementById("profileEmail").textContent=user.email;
 }else{
-favorites.push(key);
+el.innerHTML=`<button class="btn secondary" onclick="showPage('login')">Giriş Yap</button><button class="btn" onclick="showPage('register')">Üye Ol</button>`;
 }
-localStorage.setItem("novaflix_favorites",JSON.stringify(favorites));
-renderAll();
-if(activeItem===key)updateDetailFavorite();
 }
 
-function updateDetailFavorite(){
-const btn=document.getElementById("detailFavorite");
-const active=favorites.includes(activeItem);
-btn.textContent=active?"♥ Favorilerden Çıkar":"♡ Favorilere Ekle";
-btn.onclick=()=>toggleFavorite(activeItem);
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 document.addEventListener("keydown",e=>{
-if(e.key==="Escape")closeDetail();
+if(e.key==="Escape")showPage("home");
 });
 
-renderAll();
+updateAccount();
+render();
 </script>
 </body>
 </html>
