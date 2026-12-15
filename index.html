@@ -266,7 +266,7 @@ padding:14px 20px;border-radius:6px;display:none;
 <div class="player">
 <div class="player-icon">▶</div>
 <h2>Film Oynatıcı</h2>
-<p>Bu alana yayınlama hakkına sahip olduğun video bağlantısını ekleyebilirsin veya bilgisayardan video seçebilirsin.</p>
+<p>Bu alana yayınlama hakkına sahip olduğun video bağlantısını ekleyebilir veya bilgisayardan video seçebilirsin.</p>
 <input type="url" id="videoUrl" placeholder="Video URL adresi">
 <input type="file" id="videoFile" accept="video/*" onchange="playLocalFile(this)" style="margin-top:12px">
 <button class="btn" style="margin-top:15px" onclick="playVideo()">Videoyu Aç</button>
@@ -296,4 +296,196 @@ padding:14px 20px;border-radius:6px;display:none;
 <label>Şifre</label>
 <input id="loginPass" type="password" placeholder="Şifren">
 <button class="btn" onclick="login()">Giriş Yap</button>
-<p class="switch">Hesabın yok mu? <a href="#" onclick="show
+<p class="switch">Hesabın yok mu? <a href="#" onclick="showPage('register')">Üye Ol</a></p>
+</div>
+</div>
+</div>
+
+<!-- KAYIT -->
+<div id="register" class="page">
+<div class="login-wrap">
+<div class="login-box">
+<h2>Aramıza Katıl!</h2>
+<p class="sub">Ücretsiz hesabını oluştur</p>
+<label>Adın</label>
+<input id="regName" placeholder="Adın">
+<label>E-posta adresi</label>
+<input id="regEmail" type="email" placeholder="ornek@mail.com">
+<label>Şifre</label>
+<input id="regPass" type="password" placeholder="En az 6 karakter">
+<button class="btn" onclick="register()">Hesap Oluştur</button>
+<p class="switch">Zaten üye misin? <a href="#" onclick="showPage('login')">Giriş Yap</a></p>
+</div>
+</div>
+</div>
+
+<!-- PROFİL -->
+<div id="profile" class="page">
+<div class="section-head"><h2>👤 Hesabım</h2></div>
+<div class="profile">
+<h2 id="profileName">Misafir</h2>
+<p id="profileEmail" style="color:#aebbd0;margin:15px 0"></p>
+<button class="btn" onclick="logout()">Çıkış Yap</button>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="logo">Nova<span>FlixTR</span></div>
+<p>Film ve dizi dünyasına hoş geldin.</p>
+<p>© 2026 NovaFlixTR</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const movies=[
+{name:"John Wick",genre:"Aksiyon",rating:"7.4",year:2014,poster:"https://image.tmdb.org/t/p/w500/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg",description:"Geçmişinden uzaklaşmaya çalışan eski bir tetikçinin hayatı beklenmedik olaylarla değişir.",director:"Chad Stahelski"},
+{name:"Oppenheimer",genre:"Dram",rating:"8.3",year:2023,poster:"https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",description:"Atom bombasının geliştirilme sürecini anlatan biyografik drama.",director:"Christopher Nolan"},
+{name:"Avatar",genre:"Bilim Kurgu",rating:"7.9",year:2009,poster:"https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",description:"Pandora gezegeninde geçen büyük bir bilim kurgu macerası.",director:"James Cameron"},
+{name:"Inception",genre:"Bilim Kurgu",rating:"8.8",year:2010,poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",description:"Rüyalar üzerinden insanların zihnine girilen sıra dışı bir hikâye.",director:"Christopher Nolan"},
+{name:"Interstellar",genre:"Bilim Kurgu",rating:"8.7",year:2014,poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",description:"İnsanlığın geleceği için uzayda yeni bir yaşam alanı arayan ekibin hikâyesi.",director:"Christopher Nolan"},
+{name:"The Dark Knight",genre:"Aksiyon",rating:"9.0",year:2008,poster:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",description:"Batman, Gotham şehrini tehdit eden tehlikelerle mücadele eder.",director:"Christopher Nolan"},
+{name:"The Avengers",genre:"Aksiyon",rating:"8.0",year:2012,poster:"https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",description:"Dünyayı kurtarmak için bir araya gelen kahramanların macerası.",director:"Joss Whedon"},
+{name:"Titanic",genre:"Dram",rating:"7.9",year:1997,poster:"https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",description:"Titanic gemisinde yaşanan unutulmaz bir aşk hikâyesi.",director:"James Cameron"},
+{name:"Jurassic World",genre:"Macera",rating:"6.9",year:2015,poster:"https://image.tmdb.org/t/p/w500/rhr4y79GpxQF9IsfJItRXVaoGs4.jpg",description:"Dinozorlarla dolu bir parkta yaşanan macera.",director:"Colin Trevorrow"},
+{name:"Gladiator",genre:"Macera",rating:"8.5",year:2000,poster:"https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",description:"İntikam ve adalet arayan bir Roma generalinin hikâyesi.",director:"Ridley Scott"},
+{name:"The Matrix",genre:"Bilim Kurgu",rating:"8.7",year:1999,poster:"https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",description:"Gerçeklik hakkındaki bildiklerini sorgulayan bir bilgisayar programcısı.",director:"Wachowski Kardeşler"},
+{name:"The Batman",genre:"Aksiyon",rating:"7.8",year:2022,poster:"https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",description:"Batman, Gotham'da gizemli bir suçlunun izini sürer.",director:"Matt Reeves"}
+];
+
+const series=[
+{name:"Breaking Bad",genre:"Dram",rating:"9.5",year:2008,poster:"https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",description:"Bir kimya öğretmeninin hayatı beklenmedik şekilde değişir.",director:"Vince Gilligan"},
+{name:"Prison Break",genre:"Aksiyon",rating:"8.3",year:2005,poster:"https://image.tmdb.org/t/p/w500/5E1BhkCgjLBlqx557Z5yzcN0i88.jpg",description:"Kardeşini hapisten çıkarmak isteyen bir adamın planı.",director:"Paul Scheuring"},
+{name:"Stranger Things",genre:"Bilim Kurgu",rating:"8.6",year:2016,poster:"https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg",description:"Gizemli olayların yaşandığı küçük bir kasaba.",director:"Duffer Kardeşler"},
+{name:"The Walking Dead",genre:"Dram",rating:"8.1",year:2010,poster:"https://image.tmdb.org/t/p/w500/xf9wuDcqlUPWABZNeDKPbZUjWx0.jpg",description:"Hayatta kalmaya çalışan insanların hikâyesi.",director:"Frank Darabont"}
+];
+
+let filter="Tümü";
+let favorites=JSON.parse(localStorage.getItem("novaFav")||"[]");
+let current=null;
+let user=JSON.parse(localStorage.getItem("novaUser")||"null");
+
+function toast(message){
+const t=document.getElementById("toast");
+t.textContent=message;t.style.display="block";
+setTimeout(()=>t.style.display="none",2500);
+}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+if(id==="favorites")renderFavorites();
+if(id==="profile")updateAccount();
+}
+
+function setFilter(value,btn){
+filter=value;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
+}
+
+function card(item,type,index){
+let key=type+"-"+index;
+let active=favorites.includes(key);
+return `
+<article class="card" onclick="openFilm(${index},'${type}')">
+<span class="tag">${item.genre}</span>
+<button class="heart ${active?'active':''}" onclick="event.stopPropagation();toggleFav('${key}')">${active?'♥':'♡'}</button>
+<img class="poster" loading="lazy" src="${item.poster}" alt="${item.name}" onerror="this.onerror=null;this.src='https://placehold.co/400x600/203859/ffffff?text=NovaFlixTR'">
+<div class="card-info">
+<h3>${item.name}</h3>
+<div class="meta">${item.year} • ${item.genre}</div>
+<div class="rating">★ ${item.rating}/10</div>
+</div></article>`;
+}
+
+function render(){
+let q=document.getElementById("search").value.toLocaleLowerCase("tr");
+let list=movies.map((m,i)=>({m,i})).filter(x=>(filter==="Tümü"||x.m.genre===filter)&&x.m.name.toLocaleLowerCase("tr").includes(q));
+document.getElementById("movieGrid").innerHTML=list.map(x=>card(x.m,"movie",x.i)).join("")||'<p class="empty">Film bulunamadı.</p>';
+document.getElementById("featuredGrid").innerHTML=movies.slice(4,10).map((m,i)=>card(m,"movie",i+4)).join("");
+document.getElementById("seriesGrid").innerHTML=series.map((m,i)=>card(m,"series",i)).join("");
+}
+
+function getItem(type,index){return type==="series"?series[index]:movies[index]}
+
+function openFilm(index,type="movie"){
+let item=getItem(type,index);
+if(!item)return;
+current={type,index};
+document.getElementById("detailPoster").src=item.poster;
+document.getElementById("detailTitle").textContent=item.name;
+document.getElementById("detailRating").textContent="★ "+item.rating+" / 10";
+document.getElementById("detailMeta").innerHTML=
+`<span class="pill">${item.year}</span><span class="pill">${item.genre}</span><span class="pill">${item.director}</span>`;
+document.getElementById("detailDescription").textContent=item.description;
+updateFavButton();
+document.getElementById("trailer").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(item.name+" fragman"),"_blank");
+let video=document.getElementById("videoPlayer");
+video.pause();
+video.removeAttribute("src");
+video.style.display="none";
+document.getElementById("videoUrl").value="";
+document.getElementById("videoFile").value="";
+showPage("detail");
+}
+
+function toggleFav(key){
+if(favorites.includes(key))favorites=favorites.filter(x=>x!==key);
+else favorites.push(key);
+localStorage.setItem("novaFav",JSON.stringify(favorites));
+render();renderFavorites();
+updateFavButton();
+}
+
+function renderFavorites(){
+let html=favorites.map(key=>{
+let [type,index]=key.split("-");
+let item=getItem(type,Number(index));
+return item?card(item,type,Number(index)):"";
+}).join("");
+document.getElementById("favoriteGrid").innerHTML=html||'<p class="empty">Henüz favori eklemedin.</p>';
+}
+
+function updateFavButton(){
+if(!current)return;
+let key=current.type+"-"+current.index;
+let active=favorites.includes(key);
+let b=document.getElementById("favDetail");
+b.textContent=active?"♥ Favorilerden Çıkar":"♡ Favorilere Ekle";
+b.onclick=()=>toggleFav(key);
+}
+
+function playVideo(){
+let url=document.getElementById("videoUrl").value.trim();
+if(!url){toast("Önce video bağlantısı gir.");return}
+try{
+let parsed=new URL(url);
+if(!["http:","https:"].includes(parsed.protocol))throw Error();
+let video=document.getElementById("videoPlayer");
+video.src=parsed.href;video.style.display="block";
+video.play().catch(()=>toast("Video oynatmak için oynat düğmesine bas."));
+}catch(e){toast("Geçerli bir video bağlantısı gir.");}
+}
+
+function playLocalFile(input){
+let file=input.files&&input.files[0];
+if(!file)return;
+let video=document.getElementById("videoPlayer");
+video.src=URL.createObjectURL(file);
+video.style.display="block";
+video.play().catch(()=>toast("Oynatmak için videodaki oynat düğmesine bas."));
+}
+
+function register(){
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim();
+let pass=document.getElementById("regPass").value;
+if(!name||!email||pass.length<6){toast("Bilgileri kontrol et. Şifre en az 6 karakter olmalı.");return}
+let users=JSON.parse(localStorage.getItem("novaUsers")||"[]");
+if(users.some(x=>x.email===email)){toast("Bu e-posta zaten kayıtlı.");return}
+users.push({name,email,pass});
+localStorage.setItem("novaUsers",JSON.stringify(us
