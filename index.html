@@ -266,8 +266,9 @@ padding:14px 20px;border-radius:6px;display:none;
 <div class="player">
 <div class="player-icon">▶</div>
 <h2>Film Oynatıcı</h2>
-<p>Bu alana yayınlama hakkına sahip olduğun video bağlantısını ekleyebilirsin.</p>
+<p>Bu alana yayınlama hakkına sahip olduğun video bağlantısını ekleyebilirsin veya bilgisayardan video seçebilirsin.</p>
 <input type="url" id="videoUrl" placeholder="Video URL adresi">
+<input type="file" id="videoFile" accept="video/*" onchange="playLocalFile(this)" style="margin-top:12px">
 <button class="btn" style="margin-top:15px" onclick="playVideo()">Videoyu Aç</button>
 <video id="videoPlayer" controls style="display:none;width:100%;margin-top:20px;max-height:450px"></video>
 </div>
@@ -393,7 +394,7 @@ return `
 <article class="card" onclick="openFilm(${index},'${type}')">
 <span class="tag">${item.genre}</span>
 <button class="heart ${active?'active':''}" onclick="event.stopPropagation();toggleFav('${key}')">${active?'♥':'♡'}</button>
-<img class="poster" loading="lazy" src="${item.poster}" alt="${item.name}" onerror="this.src='https://placehold.co/400x600/203859/ffffff?text=NovaFlixTR'">
+<img class="poster" loading="lazy" src="${item.poster}" alt="${item.name}" onerror="this.onerror=null;this.src='https://placehold.co/400x600/203859/ffffff?text=NovaFlixTR'">
 <div class="card-info">
 <h3>${item.name}</h3>
 <div class="meta">${item.year} • ${item.genre}</div>
@@ -425,6 +426,7 @@ updateFavButton();
 document.getElementById("trailer").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(item.name+" fragman"),"_blank");
 document.getElementById("videoPlayer").style.display="none";
 document.getElementById("videoUrl").value="";
+document.getElementById("videoFile").value="";
 showPage("detail");
 }
 
@@ -466,6 +468,15 @@ video.play().catch(()=>toast("Video oynatmak için oynat düğmesine bas."));
 }catch(e){toast("Geçerli bir video bağlantısı gir.");}
 }
 
+function playLocalFile(input){
+let file=input.files&&input.files[0];
+if(!file)return;
+let video=document.getElementById("videoPlayer");
+video.src=URL.createObjectURL(file);
+video.style.display="block";
+video.play().catch(()=>toast("Oynatmak için videodaki oynat düğmesine bas."));
+}
+
 function register(){
 let name=document.getElementById("regName").value.trim();
 let email=document.getElementById("regEmail").value.trim();
@@ -476,47 +487,4 @@ if(users.some(x=>x.email===email)){toast("Bu e-posta zaten kayıtlı.");return}
 users.push({name,email,pass});
 localStorage.setItem("novaUsers",JSON.stringify(users));
 user={name,email};
-localStorage.setItem("novaUser",JSON.stringify(user));
-updateAccount();showPage("home");toast("Hesabın oluşturuldu!");
-}
-
-function login(){
-let email=document.getElementById("loginEmail").value.trim();
-let pass=document.getElementById("loginPass").value;
-let users=JSON.parse(localStorage.getItem("novaUsers")||"[]");
-let found=users.find(x=>x.email===email&&x.pass===pass);
-if(!found){toast("E-posta veya şifre hatalı.");return}
-user={name:found.name,email:found.email};
-localStorage.setItem("novaUser",JSON.stringify(user));
-updateAccount();showPage("home");toast("Giriş başarılı!");
-}
-
-function logout(){
-user=null;localStorage.removeItem("novaUser");
-updateAccount();showPage("home");toast("Çıkış yapıldı.");
-}
-
-function updateAccount(){
-let el=document.getElementById("account");
-if(user){
-el.innerHTML=`<button class="btn secondary" onclick="showPage('profile')">👤 ${escapeHTML(user.name)}</button><button class="btn" onclick="logout()">Çıkış</button>`;
-document.getElementById("profileName").textContent=user.name;
-document.getElementById("profileEmail").textContent=user.email;
-}else{
-el.innerHTML=`<button class="btn secondary" onclick="showPage('login')">Giriş Yap</button><button class="btn" onclick="showPage('register')">Üye Ol</button>`;
-}
-}
-
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape")showPage("home");
-});
-
-updateAccount();
-render();
-</script>
-</body>
-</html>
+localStorage.setItem("novaUser",J
