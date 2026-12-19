@@ -1,306 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaFlixTR | Film Dünyası</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><title>NovaFlixTR | Film ve Dizi</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#202124;--panel:#292a2e;--text:#fff;--muted:#aaa;--red:#e52b36}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:90px}
-body.light{--bg:#f2f2f2;--panel:#fff;--text:#171717;--muted:#666}
-header{height:70px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff12}
-.logo{font-size:25px;font-weight:900;color:var(--red)}
-.logo span{color:var(--text)}
-.header-actions{display:flex;gap:22px;align-items:center}
-.header-actions button{background:none;border:0;color:var(--text);font-size:23px;cursor:pointer}
-.search-box{display:none;position:absolute;right:5%;top:75px;background:var(--panel);padding:12px;border-radius:10px;width:min(350px,90%)}
-.search-box.open{display:block}
-.search-box input{width:100%;padding:12px;background:var(--bg);color:var(--text);border:1px solid #555;border-radius:7px}
-.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
-.feature{height:410px;position:relative;overflow:hidden;cursor:pointer}
-.feature img{width:100%;height:100%;object-fit:cover;transition:.3s}
-.feature:hover img{transform:scale(1.04)}
-.feature:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000)}
-.feature-info{position:absolute;z-index:2;bottom:20px;left:18px;right:12px}
-.stats{color:#ddd;font-size:13px;margin-bottom:10px}
-.feature h2{font-size:21px;margin-bottom:10px}
-.feature p{font-size:13px;color:#ddd}
-.arrow{position:absolute;z-index:3;top:40%;background:#0009;border:0;color:white;font-size:27px;width:45px;height:55px;cursor:pointer}
-.arrow.left{left:10px}.arrow.right{right:10px}
-section{padding:25px 5%}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.section-title h2{font-size:19px}
-.section-title a{font-size:13px;color:var(--muted);text-decoration:none}
-.upcoming{display:flex;gap:18px;overflow-x:auto;padding:5px 0 15px;scrollbar-width:thin}
-.upcoming-item{flex:0 0 105px;text-align:center;cursor:pointer}
-.circle{width:95px;height:95px;border-radius:50%;padding:4px;border:3px solid var(--red);position:relative;margin:auto auto 10px}
-.circle img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.date{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:var(--red);padding:5px 9px;border-radius:15px;font-size:12px;white-space:nowrap}
-.upcoming-item p{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.notice{background:var(--panel);padding:20px;border-radius:15px;display:flex;gap:18px;align-items:center;margin:15px 5% 25px}
-.notice-icon{font-size:32px}
-.notice h3{font-size:16px;margin-bottom:7px}
-.notice p{font-size:13px;color:var(--muted);line-height:1.5}
-.tabs{display:flex;gap:25px;overflow-x:auto;white-space:nowrap;margin-bottom:20px;padding-bottom:10px}
-.tab{background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;padding:8px 0}
-.tab.active{color:var(--red);border-bottom:2px solid var(--red)}
-.movies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
-.movie{background:var(--panel);border-radius:9px;overflow:hidden;cursor:pointer;position:relative}
-.movie img{width:100%;height:260px;object-fit:cover;display:block}
-.movie-info{padding:11px}
-.movie h3{font-size:14px;margin-bottom:7px}
-.movie p{font-size:12px;color:var(--muted)}
-.movie .rating{color:#ffc107;margin-top:8px;font-size:13px}
-.heart{position:absolute;right:8px;top:8px;border:0;border-radius:50%;background:#000b;color:white;width:32px;height:32px;font-size:18px;cursor:pointer}
-.heart.saved{color:#ff4350}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:76px;background:#24252bed;backdrop-filter:blur(12px);display:flex;justify-content:space-around;align-items:center;z-index:15;border-top:1px solid #ffffff15}
-.bottom-nav a{color:#aaa;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;min-width:55px}
-.bottom-nav a span{font-size:23px}
-.bottom-nav a.active{color:white}
-.bottom-nav a.active span{background:#45464d;padding:4px 22px;border-radius:25px}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:30;align-items:center;justify-content:center;padding:15px;overflow-y:auto}
-.modal-box{background:var(--panel);max-width:650px;width:100%;border-radius:13px;overflow:hidden;position:relative;margin:auto}
-.modal-box img{width:100%;height:260px;object-fit:cover}
-.modal-content{padding:22px}
-.modal-content h2{margin-bottom:12px}
-.modal-content p{color:var(--muted);line-height:1.6;margin:10px 0}
-.close{position:absolute;right:12px;top:12px;background:var(--red);border:0;color:white;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
-.btn{display:inline-block;background:var(--red);color:white;text-decoration:none;border:0;padding:12px 17px;border-radius:7px;margin:10px 7px 0 0;cursor:pointer;font-size:13px}
-.empty{padding:20px;color:var(--muted)}
-footer{text-align:center;padding:30px;color:var(--muted);background:var(--panel);font-size:13px}
-@media(max-width:850px){.movies{grid-template-columns:repeat(3,minmax(0,1fr))}.feature{height:350px}}
-@media(max-width:550px){
-body{padding-bottom:95px}
-header{height:65px;padding:0 16px}
-.logo{font-size:23px}
-.header-actions{gap:18px}
-.feature{height:390px}
-.feature-info{left:12px;bottom:18px}
-.feature h2{font-size:17px}
-.feature p{font-size:12px}
-section{padding:23px 17px}
-.notice{margin:12px 17px 22px;padding:17px}
-.movies{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.movie img{height:220px}
-.upcoming-item{flex-basis:90px}
-.circle{width:85px;height:85px}
-.bottom-nav{height:75px}
-}
-</style>
-</head>
+:root{--bg:#101010;--panel:#191919;--panel2:#222;--text:#f5f5f5;--muted:#aaa;--red:#e50914;--line:#ffffff14}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:68px;background:#111;display:flex;align-items:center;gap:30px;padding:0 max(4%,calc((100% - 1400px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.brand{font-weight:900;font-size:25px;letter-spacing:-1px;white-space:nowrap}.brand span{color:var(--red)}.nav{display:flex;align-items:center;gap:22px;color:#ddd;font-size:14px}.nav a:hover,.nav a.active{color:#fff}.right{margin-left:auto;display:flex;align-items:center;gap:12px}.search{display:flex;align-items:center;background:#242424;border:1px solid #383838;border-radius:4px;padding:0 11px;height:38px;width:min(280px,28vw)}.search input{background:none;border:0;outline:0;color:#fff;width:100%;font-size:13px}.search button{background:none;border:0;color:#ddd;font-size:18px}.login{border:1px solid #555;border-radius:4px;padding:9px 13px;font-size:13px}.menu-btn{display:none;background:none;color:#fff;border:0;font-size:24px}.wrap{max-width:1400px;margin:auto;padding:0 4%}.hero{margin-top:22px;min-height:390px;border-radius:7px;overflow:hidden;position:relative;background:#242424;display:flex;align-items:end}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.56}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080808 0%,#080808d9 35%,#08080840 78%),linear-gradient(0deg,#080808a8,transparent 65%)}.hero-content{position:relative;z-index:1;padding:40px;max-width:650px}.eyebrow{display:flex;gap:9px;align-items:center;color:#ddd;font-size:12px;margin-bottom:15px}.pill{background:var(--red);padding:5px 9px;border-radius:3px;font-weight:bold}.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.08;margin:0 0 13px}.hero p{color:#ddd;line-height:1.55;font-size:14px;max-width:550px}.actions{display:flex;gap:10px;margin-top:22px}.primary,.secondary{border:0;border-radius:4px;padding:11px 17px;font-weight:bold}.primary{background:var(--red);color:white}.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff40}.section{padding:30px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}.section-head h2{font-size:20px;margin:0;border-left:4px solid var(--red);padding-left:11px}.section-head small{color:var(--muted)}.filters{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:5px;display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}.filters select{background:#252525;color:#eee;border:1px solid #444;border-radius:4px;padding:9px 11px;font-size:13px}.tabs{display:flex;gap:7px;margin-left:auto}.tab{background:#252525;border:1px solid #3a3a3a;color:#ccc;padding:9px 12px;border-radius:4px;font-size:12px}.tab.active{background:var(--red);border-color:var(--red);color:white}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:17px}.movie{min-width:0;position:relative;cursor:pointer}.poster{position:relative;aspect-ratio:2/3;background:#262626;border-radius:5px;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.movie:hover .poster img{transform:scale(1.045)}.poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0009);pointer-events:none}.quality{position:absolute;top:8px;left:8px;background:var(--red);font-size:10px;font-weight:bold;padding:4px 6px;border-radius:2px;z-index:1}.fav{position:absolute;right:8px;top:7px;z-index:2;width:30px;height:30px;border:0;border-radius:50%;background:#000b;color:#fff;font-size:18px}.fav.saved{color:#ff5260}.movie h3{font-size:13px;line-height:1.35;margin:9px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11px;color:var(--muted);display:flex;gap:7px}.rating{color:#f4c542}.empty{color:var(--muted);padding:25px 0;grid-column:1/-1}.strip{display:flex;gap:12px;overflow:auto;padding:3px 0 12px}.genre{flex:0 0 auto;padding:10px 17px;background:#202020;border:1px solid #383838;border-radius:4px;font-size:13px;color:#ddd}.genre:hover{background:var(--red);border-color:var(--red)}.notice{background:linear-gradient(100deg,#241313,#1b1b1b);border:1px solid #542126;padding:18px 20px;border-radius:5px;color:#ddd;font-size:13px;line-height:1.5}.notice b{color:#fff}.footer{border-top:1px solid var(--line);padding:30px 4%;color:#888;font-size:12px;margin-top:20px}.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.modal{display:none;position:fixed;inset:0;background:#000d;z-index:50;padding:18px;align-items:center;justify-content:center}.modal.open{display:flex}.modal-box{width:min(760px,100%);max-height:90vh;overflow:auto;background:#1d1d1d;border:1px solid #444;border-radius:7px;position:relative}.modal-cover{height:250px;width:100%;object-fit:cover}.modal-body{padding:22px}.modal-body h2{margin:0 0 9px}.modal-body p{color:#bbb;line-height:1.6;font-size:14px}.close{position:absolute;right:12px;top:12px;background:#111d;color:white;border:0;border-radius:50%;width:36px;height:36px;font-size:23px;z-index:2}.bottom{display:none}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.nav{gap:13px}.topbar{gap:20px}}
+@media(max-width:760px){.topbar{height:60px;padding:0 15px;gap:12px}.brand{font-size:22px}.nav{display:none}.menu-btn{display:block}.right{gap:8px}.search{width:38px;padding:0 9px}.search input{display:none}.search:focus-within{width:180px}.search:focus-within input{display:block}.login{display:none}.wrap{padding:0 15px}.hero{min-height:360px;margin-top:14px}.hero-content{padding:23px}.hero p{font-size:13px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.section{padding:23px 0}.section-head h2{font-size:17px}.filters{gap:7px}.filters select{flex:1;min-width:110px}.tabs{width:100%;margin:4px 0 0;overflow:auto}.tab{white-space:nowrap}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#111f;border-top:1px solid #ffffff20;backdrop-filter:blur(12px);z-index:25;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));font-size:11px}.bottom a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#bbb}.bottom a span{font-size:19px}.footer{padding-bottom:90px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:330px}.hero-content{padding:18px}.hero h1{font-size:27px}}
+</style></head>
 <body>
-<header>
-<div class="logo">Nova<span>FlixTR</span></div>
-<div class="header-actions">
-<button id="search-toggle" aria-label="Ara">⌕</button>
-<button id="theme-toggle" aria-label="Tema">☀</button>
-<button aria-label="Giriş" title="Giriş özelliği yakında">⇥</button>
-</div>
-<div class="search-box" id="search-box">
-<input id="search" placeholder="Film veya dizi ara...">
-</div>
-</header>
-
-<div class="hero" id="hero"></div>
-
-<section>
-<div class="section-title">
-<h2>▶ Yakında Gelecek Filmler</h2>
-<a href="#filmler">Tüm Fragmanlar ›</a>
-</div>
-<div class="upcoming" id="upcoming"></div>
-</section>
-
-<div class="notice">
-<div class="notice-icon">🔔</div>
-<div>
-<h3>NovaFlixTR | Film Dünyası</h3>
-<p>Film ve dizileri keşfet, fragmanları izle ve yapımlar hakkında bilgi edin. Yeni eklenen içerikleri kaçırma!</p>
-</div>
-</div>
-
-<section id="filmler">
-<div class="tabs" id="tabs">
-<button class="tab active" data-tab="new">Yeni Eklenenler</button>
-<button class="tab" data-tab="recommended">Tavsiye Filmler</button>
-<button class="tab" data-tab="high">Yüksek Puanlılar</button>
-</div>
-<div class="movies" id="movie-list"></div>
-</section>
-
-<section id="diziler">
-<div class="section-title"><h2>📺 Popüler Diziler</h2></div>
-<div class="movies" id="series-list"></div>
-</section>
-
-<section id="favoriler">
-<div class="section-title"><h2>❤️ Favorilerim</h2></div>
-<div class="movies" id="favorite-list"></div>
-</section>
-
-<div class="modal" id="modal">
-<div class="modal-box">
-<button class="close" id="close">×</button>
-<img id="modal-img" src="" alt="">
-<div class="modal-content">
-<h2 id="modal-title"></h2>
-<p id="modal-rating"></p>
-<p id="modal-description"></p>
-<p><b>Tür:</b> <span id="modal-genre"></span></p>
-<p><b>Yönetmen:</b> <span id="modal-director"></span></p>
-<p><b>Oyuncular:</b> <span id="modal-cast"></span></p>
-<p><b>Yıl:</b> <span id="modal-year"></span></p>
-<a class="btn" id="trailer" target="_blank" rel="noopener">▶ Fragman</a>
-<a class="btn" id="watch" target="_blank" rel="noopener">İzleme seçenekleri</a>
-</div>
-</div>
-</div>
-
-<footer>
-<div class="logo">NovaFlixTR</div>
-<p style="margin-top:12px">Film ve dizi dünyasını keşfet.</p>
-<p style="margin-top:12px">© 2026 NovaFlixTR</p>
-</footer>
-
-<nav class="bottom-nav">
-<a class="active" href="#"><span>⌂</span>Anasayfa</a>
-<a href="#filmler"><span>▦</span>Filmler</a>
-<a href="#upcoming"><span>✦</span>Keşfet</a>
-<a href="#diziler"><span>▣</span>Diziler</a>
-<a href="#favoriler"><span>☰</span>Favoriler</a>
-</nav>
-
+<header class="topbar"><a class="brand" href="#top">Nova<span>FlixTR</span></a><nav class="nav"><a class="active" href="#top">Ana Sayfa</a><a href="#filmler">Filmler</a><a href="#diziler">Diziler</a><a href="#turler">Türler</a><a href="#favoriler">Listem</a></nav><div class="right"><label class="search"><input id="search" type="search" placeholder="Film veya dizi ara..."><button aria-label="Ara">⌕</button></label><a class="login" href="#giris" onclick="alert('Üyelik ekranı sonraki aşamada bağlanacak.')">Giriş Yap</a><button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button></div></header>
+<main class="wrap" id="top">
+<section class="hero" id="hero"><img class="hero-bg" id="heroImg" alt="Öne çıkan film"><div class="hero-content"><div class="eyebrow"><span class="pill">ÖNE ÇIKAN</span><span id="heroMeta"></span></div><h1 id="heroTitle">John Wick</h1><p id="heroDesc"></p><div class="actions"><button class="primary" id="heroDetail">▶ Detayları Gör</button><button class="secondary" id="heroFav">＋ Listeme Ekle</button></div></div></section>
+<section class="section" id="turler"><div class="section-head"><h2>Kategoriler</h2><small>İlgilendiğin türü seç</small></div><div class="strip" id="genres"></div></section>
+<section class="section" id="filmler"><div class="section-head"><h2>Film Arşivi</h2><small id="count"></small></div><div class="filters"><select id="genreFilter"><option value="all">Tüm Türler</option></select><select id="yearFilter"><option value="all">Tüm Yıllar</option></select><div class="tabs"><button class="tab active" data-sort="new">Yeni Eklenenler</button><button class="tab" data-sort="popular">Popüler</button><button class="tab" data-sort="rating">En Yüksek Puan</button></div></div><div class="grid" id="movieGrid"></div></section>
+<section class="section" id="diziler"><div class="section-head"><h2>Popüler Diziler</h2></div><div class="grid" id="seriesGrid"></div></section>
+<section class="section" id="favoriler"><div class="section-head"><h2>Listem</h2><small>Kaydettiğin yapımlar</small></div><div class="grid" id="favoriteGrid"></div></section>
+<div class="notice"><b>NovaFlixTR</b> — Film ve dizileri keşfet. Bu sayfa tanıtım, katalog ve fragman bağlantıları için hazırlanmıştır. Yalnızca yayınlama hakkına sahip olduğun video içeriklerini ekle.</div>
+</main><footer class="footer"><div class="footer-inner"><span class="brand">Nova<span>FlixTR</span></span><span>© 2026 NovaFlixTR · Tüm hakları saklıdır.</span></div></footer>
+<nav class="bottom"><a href="#top"><span>⌂</span>Ana Sayfa</a><a href="#filmler"><span>▦</span>Filmler</a><a href="#turler"><span>◇</span>Türler</a><a href="#diziler"><span>▣</span>Diziler</a><a href="#favoriler"><span>♡</span>Listem</a></nav>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><button class="close" id="close">×</button><img class="modal-cover" id="modalImg" alt=""><div class="modal-body"><div class="eyebrow" id="modalMeta"></div><h2 id="modalTitle"></h2><p id="modalDesc"></p><div class="actions"><a class="primary" id="trailer" target="_blank" rel="noopener">▶ Fragmanı Ara</a><button class="secondary" id="modalFav">＋ Listeme Ekle</button></div></div></div></div>
 <script>
-const films=[
-{name:"Oppenheimer",genre:"Dram",rating:8.3,year:2023,poster:"8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",description:"Dünyanın tarihini değiştiren bilimsel bir keşfin ve onun sonuçlarının hikâyesi.",director:"Christopher Nolan",cast:"Cillian Murphy, Emily Blunt, Robert Downey Jr."},
-{name:"The Dark Knight",genre:"Aksiyon",rating:9.0,year:2008,poster:"qJ2tW6WMUDux911r6m7haRef0WH.jpg",description:"Gotham şehrinde adalet ve suç arasındaki mücadele.",director:"Christopher Nolan",cast:"Christian Bale, Heath Ledger"},
-{name:"Dune",genre:"Bilim Kurgu",rating:8.0,year:2021,poster:"d5NXSklXo0qyIYkgV94XAgMIckC.jpg",description:"Uzak bir gezegende geçen büyük bir mücadele.",director:"Denis Villeneuve",cast:"Timothée Chalamet, Zendaya"},
-{name:"Interstellar",genre:"Bilim Kurgu",rating:8.7,year:2014,poster:"gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",description:"İnsanlığın geleceği için uzayda yapılan bir yolculuk.",director:"Christopher Nolan",cast:"Matthew McConaughey, Anne Hathaway"},
-{name:"Inception",genre:"Aksiyon",rating:8.8,year:2010,poster:"oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",description:"Rüyalar ve gerçeklik arasında geçen bir macera.",director:"Christopher Nolan",cast:"Leonardo DiCaprio, Joseph Gordon-Levitt"},
-{name:"The Matrix",genre:"Bilim Kurgu",rating:8.7,year:1999,poster:"f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",description:"Gerçeklik hakkındaki tüm bildiklerini sorgulayan bir hacker.",director:"Lana ve Lilly Wachowski",cast:"Keanu Reeves, Laurence Fishburne"},
-{name:"Gladiator",genre:"Aksiyon",rating:8.5,year:2000,poster:"ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",description:"İntikam ve onur için mücadele eden bir Roma generali.",director:"Ridley Scott",cast:"Russell Crowe, Joaquin Phoenix"},
-{name:"Avatar",genre:"Bilim Kurgu",rating:7.9,year:2009,poster:"kyeqWdyUXW608qlYkRqosgbbJyK.jpg",description:"Pandora gezegeninde geçen etkileyici bir macera.",director:"James Cameron",cast:"Sam Worthington, Zoe Saldaña"},
-{name:"John Wick",genre:"Aksiyon",rating:7.4,year:2014,poster:"fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg",description:"Emekli bir suikastçı, geçmişiyle yeniden yüzleşmek zorunda kalır.",director:"Chad Stahelski",cast:"Keanu Reeves, Michael Nyqvist, Alfie Allen"}
+const movies=[
+{name:'John Wick',genre:'Aksiyon',rating:7.4,year:2014,poster:'fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg',description:'Emekli bir tetikçi, geçmişinden gelen bir olayın ardından yeniden harekete geçer.',director:'Chad Stahelski',cast:'Keanu Reeves, Michael Nyqvist'},
+{name:'Oppenheimer',genre:'Dram',rating:8.3,year:2023,poster:'ptpr0kGAckfQkJeJIt8st5dglvd.jpg',description:'Bilim, sorumluluk ve tarihin dönüm noktalarından birini konu alan biyografik drama.',director:'Christopher Nolan',cast:'Cillian Murphy, Emily Blunt'},
+{name:'The Dark Knight',genre:'Aksiyon',rating:9.0,year:2008,poster:'qJ2tW6WMUDux911r6m7haRef0WH.jpg',description:'Gotham şehrinde adalet ve suç arasındaki mücadele.',director:'Christopher Nolan',cast:'Christian Bale, Heath Ledger'},
+{name:'Dune',genre:'Bilim Kurgu',rating:8.0,year:2021,poster:'d5NXSklXo0qyIYkgV94XAgMIckC.jpg',description:'Uzak bir gezegende geçen büyük bir mücadele.',director:'Denis Villeneuve',cast:'Timothée Chalamet, Zendaya'},
+{name:'Interstellar',genre:'Bilim Kurgu',rating:8.7,year:2014,poster:'gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',description:'İnsanlığın geleceği için uzayda yapılan bir yolculuk.',director:'Christopher Nolan',cast:'Matthew McConaughey, Anne Hathaway'},
+{name:'Inception',genre:'Bilim Kurgu',rating:8.8,year:2010,poster:'oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg',description:'Rüyalar ve gerçeklik arasında geçen bir macera.',director:'Christopher Nolan',cast:'Leonardo DiCaprio, Joseph Gordon-Levitt'},
+{name:'The Matrix',genre:'Bilim Kurgu',rating:8.7,year:1999,poster:'f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg',description:'Gerçeklik hakkındaki tüm bildiklerini sorgulayan bir hacker.',director:'Lana ve Lilly Wachowski',cast:'Keanu Reeves, Laurence Fishburne'},
+{name:'Gladiator',genre:'Aksiyon',rating:8.5,year:2000,poster:'ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg',description:'İntikam ve onur için mücadele eden bir Roma generali.',director:'Ridley Scott',cast:'Russell Crowe, Joaquin Phoenix'},
+{name:'Avatar',genre:'Fantastik',rating:7.9,year:2009,poster:'kyeqWdyUXW608qlYkRqosgbbJyK.jpg',description:'Pandora gezegeninde geçen etkileyici bir macera.',director:'James Cameron',cast:'Sam Worthington, Zoe Saldaña'},
+{name:'John Wick: Chapter 2',genre:'Aksiyon',rating:7.5,year:2017,poster:'kLONg6Y5z8B7s9X7u7W7s9X7u7W.jpg',description:'John Wick, geçmişinden gelen bir söz nedeniyle yeniden tehlikeli bir dünyanın içine çekilir.',director:'Chad Stahelski',cast:'Keanu Reeves, Common'}
 ];
-
 const series=[
-{name:"Breaking Bad",genre:"Dram",rating:9.5,year:2008,poster:"ggFHVNu6YYI5L9pCfOacjizRGt.jpg",description:"Bir kimya öğretmeninin hayatını değiştiren olaylar.",director:"Vince Gilligan",cast:"Bryan Cranston, Aaron Paul"},
-{name:"Game of Thrones",genre:"Fantastik",rating:9.2,year:2011,poster:"1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",description:"Taht mücadeleleri ve krallıkların hikâyesi.",director:"David Benioff, D. B. Weiss",cast:"Emilia Clarke, Peter Dinklage"},
-{name:"La Casa de Papel",genre:"Suç",rating:8.2,year:2017,poster:"reEMJA1uzscCbkpeRJeTT2bjqUp.jpg",description:"Büyük bir soygun için bir araya gelen ekip.",director:"Álex Pina",cast:"Úrsula Corberó, Álvaro Morte"},
-{name:"Stranger Things",genre:"Bilim Kurgu",rating:8.7,year:2016,poster:"49WJfeN0moxb9IPfGn8AIqMGskD.jpg",description:"Gizemli olaylarla karşılaşan bir grup arkadaş.",director:"Duffer Kardeşler",cast:"Millie Bobby Brown, Finn Wolfhard"}
+{name:'Breaking Bad',genre:'Dram',rating:9.5,year:2008,poster:'ggFHVNu6YYI5L9pCfOacjizRGt.jpg',description:'Bir kimya öğretmeninin hayatını değiştiren olaylar.',director:'Vince Gilligan',cast:'Bryan Cranston, Aaron Paul'},
+{name:'Game of Thrones',genre:'Fantastik',rating:9.2,year:2011,poster:'1XS1oqL89opfnbLl8WnZY1O1uJx.jpg',description:'Taht mücadeleleri ve krallıkların hikâyesi.',director:'David Benioff, D. B. Weiss',cast:'Emilia Clarke, Peter Dinklage'},
+{name:'La Casa de Papel',genre:'Suç',rating:8.2,year:2017,poster:'reEMJA1uzscCbkpeRJeTT2bjqUp.jpg',description:'Büyük bir soygun için bir araya gelen ekip.',director:'Álex Pina',cast:'Úrsula Corberó, Álvaro Morte'},
+{name:'Stranger Things',genre:'Bilim Kurgu',rating:8.7,year:2016,poster:'49WJfeN0moxb9IPfGn8AIqMGskD.jpg',description:'Gizemli olaylarla karşılaşan bir grup arkadaş.',director:'Duffer Kardeşler',cast:'Millie Bobby Brown, Finn Wolfhard'}
 ];
-
-const upcoming=[
-{name:"Dune: Part Three",date:"18 Ara",poster:"8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg"},
-{name:"Avengers",date:"2026",poster:"qJ2tW6WMUDux911r6m7haRef0WH.jpg"},
-{name:"Jumanji",date:"2026",poster:"d5NXSklXo0qyIYkgV94XAgMIckC.jpg"},
-{name:"The Beekeeper",date:"2026",poster:"oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"},
-{name:"Yeni Filmler",date:"Yakında",poster:"gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"}
-];
-
-const img=p=>p.startsWith("http")?p:"https://image.tmdb.org/t/p/w500/"+p;
-const all=()=>[...films,...series];
-let currentTab="new";
-let favorites=[];
-try{favorites=JSON.parse(localStorage.getItem("nova-favs")||"[]");if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
-
-function isFav(name){return favorites.includes(name)}
-function card(x){
-return `<article class="movie" data-name="${x.name}">
-<button class="heart ${isFav(x.name)?"saved":""}" data-heart="${x.name}">${isFav(x.name)?"♥":"♡"}</button>
-<img src="${img(x.poster)}" alt="${x.name}" loading="lazy">
-<div class="movie-info"><h3>${x.name}</h3><p>${x.year} • ${x.genre}</p><div class="rating">★ ${x.rating} / 10</div></div>
-</article>`;
-}
-function render(list,id){
-document.getElementById(id).innerHTML=list.length?list.map(card).join(""):'<p class="empty">Sonuç bulunamadı.</p>';
-}
-function renderTab(){
-let list=[...films];
-if(currentTab==="recommended")list=list.filter(x=>x.rating>=8.5);
-if(currentTab==="high")list.sort((a,b)=>b.rating-a.rating);
-const q=document.getElementById("search").value.toLocaleLowerCase("tr");
-render(list.filter(x=>x.name.toLocaleLowerCase("tr").includes(q)),"movie-list");
-render(series.filter(x=>x.name.toLocaleLowerCase("tr").includes(q)),"series-list");
-render(all().filter(x=>isFav(x.name)&&x.name.toLocaleLowerCase("tr").includes(q)),"favorite-list");
-}
-
-document.getElementById("hero").innerHTML=films.slice(0,2).map(x=>`
-<article class="feature" data-feature="${x.name}">
-<img src="${img(x.poster)}" alt="${x.name}">
-<div class="feature-info">
-<div class="stats">${x.year}　💬 Bilgi　⭐ ${x.rating}</div>
-<h2>${x.name}</h2><p>🇹🇷　Film bilgisi ve fragman</p>
-</div>
-</article>`).join("")+
-'<button class="arrow left" id="prev">‹</button><button class="arrow right" id="next">›</button>';
-
-function renderHero(index){
-let pair=[films[index%films.length],films[(index+1)%films.length]];
-document.querySelectorAll(".feature").forEach((el,i)=>{
-let x=pair[i];
-el.dataset.feature=x.name;
-el.querySelector("img").src=img(x.poster);
-el.querySelector("img").alt=x.name;
-el.querySelector(".stats").textContent=x.year+"　💬 Bilgi　⭐ "+x.rating;
-el.querySelector("h2").textContent=x.name;
-});
-}
-let heroIndex=0;
-document.getElementById("prev").onclick=()=>{heroIndex=(heroIndex+films.length-1)%films.length;renderHero(heroIndex)};
-document.getElementById("next").onclick=()=>{heroIndex=(heroIndex+1)%films.length;renderHero(heroIndex)};
-
-document.getElementById("upcoming").innerHTML=upcoming.map(x=>`
-<div class="upcoming-item" data-upcoming="${x.name}">
-<div class="circle"><img src="${img(x.poster)}" alt="${x.name}"><span class="date">${x.date}</span></div>
-<p>${x.name}</p>
-</div>`).join("");
-
-document.getElementById("tabs").addEventListener("click",e=>{
-let b=e.target.closest("[data-tab]");
-if(!b)return;
-document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
-currentTab=b.dataset.tab;
-renderTab();
-});
-
-function openMovie(x){
-document.getElementById("modal-img").src=img(x.poster);
-document.getElementById("modal-title").textContent=x.name;
-document.getElementById("modal-rating").textContent="⭐ "+x.rating+" / 10";
-document.getElementById("modal-description").textContent=x.description;
-document.getElementById("modal-genre").textContent=x.genre;
-document.getElementById("modal-director").textContent=x.director;
-document.getElementById("modal-cast").textContent=x.cast;
-document.getElementById("modal-year").textContent=x.year;
-document.getElementById("trailer").href="https://www.youtube.com/results?search_query="+encodeURIComponent(x.name+" official trailer");
-document.getElementById("watch").href="https://www.justwatch.com/tr/search?q="+encodeURIComponent(x.name);
-document.getElementById("modal").style.display="flex";
-}
-
-document.addEventListener("click",e=>{
-let heart=e.target.closest("[data-heart]");
-if(heart){
-let name=heart.dataset.heart;
-favorites=isFav(name)?favorites.filter(x=>x!==name):[...favorites,name];
-try{localStorage.setItem("nova-favs",JSON.stringify(favorites));}catch(err){}
-renderTab();
-return;
-}
-let feature=e.target.closest("[data-feature]");
-if(feature){let x=all().find(y=>y.name===feature.dataset.feature);if(x)openMovie(x);return}
-let movie=e.target.closest(".movie");
-if(movie){let x=all().find(y=>y.name===movie.dataset.name);if(x)openMovie(x)}
-});
-
-document.getElementById("search-toggle").onclick=()=>document.getElementById("search-box").classList.toggle("open");
-document.getElementById("search").addEventListener("input",renderTab);
-document.getElementById("theme-toggle").onclick=()=>document.body.classList.toggle("light");
-document.getElementById("close").onclick=()=>document.getElementById("modal").style.display="none";
-document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.style.display="none"};
-renderTab();
-</script>
-</body>
-</html>
+const image=p=>'https://image.tmdb.org/t/p/w500/'+p;let saved=[];try{saved=JSON.parse(localStorage.getItem('nova-favs')||'[]');if(!Array.isArray(saved))saved=[]}catch(e){saved=[]}let sort='new',hero=movies[0],activeItem=null;
+const $=id=>document.getElementById(id);const all=()=>[...movies,...series];const isSaved=n=>saved.includes(n);
+function card(x){return `<article class="movie" data-name="${x.name.replaceAll('&','&amp;').replaceAll('"','&quot;')}"><div class="poster"><img src="${image(x.poster)}" alt="${x.name}" loading="lazy" onerror="this.style.opacity='.2'"><span class="quality">HD</span><button class="fav ${isSaved(x.name)?'saved':''}" data-fav="${x.name}" aria-label="Listeme ekle">${isSaved(x.name)?'♥':'♡'}</button></div><h3>${x.name}</h3><div class="meta"><span>${x.year}</span><span>•</span><span>${x.genre}</span><span class="rating">★ ${x.rating}</span></div></article>`}
+function render(){let q=$('search').value.trim().toLocaleLowerCase('tr');let g=$('genreFilter').value,y=$('yearFilter').value;let list=movies.filter(x=>(x.name+' '+x.genre).toLocaleLowerCase('tr').includes(q)&&(g==='all'||x.genre===g)&&(y==='all'||String(x.year)===y));if(sort==='popular')list=[...list].sort((a,b)=>b.rating-a.rating);if(sort==='rating')list=[...list].sort((a,b)=>b.rating-a.rating);$('movieGrid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Aramana uygun film bulunamadı.</div>';$('count').textContent=list.length+' film';$('seriesGrid').innerHTML=series.filter(x=>(x.name+' '+x.genre).toLocaleLowerCase('tr').includes(q)).map(card).join('');$('favoriteGrid').innerHTML=all().filter(x=>isSaved(x.name)).map(card).join('')||'<div class="empty">Henüz listene film eklemedin.</div>'}
+function setHero(x){hero=x;$('heroImg').src=image(x.poster);$('heroTitle').textContent=x.name;$('heroDesc').textContent=x.description;$('heroMeta').textContent=x.year+' · '+x.genre+' · ★ '+x.rating;$('heroFav').textContent=isSaved(x.name)?'♥ Listemden Çıkar':'＋ Listeme Ekle'}
+function toggle(n){saved=isSaved(n)?saved.filter(v=>v!==n):[...saved,n];try{localStorage.setItem('nova-favs',JSON.stringify(saved))}catch(e){}render();setHero(hero)}
+function open(x){activeItem=x;$('modalImg').src=image(x.poster);$('modalImg').alt=x.name;$('modalTitle').textContent=x.name;$('modalDesc').textContent=x.description+' Yönetmen: '+x.director+'. Oyuncular: '+x.cast+'.';$('modalMeta').textContent=x.year+' · '+x.genre+' · ★ '+x.rating;$('trailer').href='https://www.youtube.com/results?search_query='+encodeURIComponent(x.name+' resmi fragman');$('modalFav').textContent=isSaved(x.name)?'♥ Listemden Çıkar':'＋ Listeme Ekle';$('modal').classList.add('open')}
+const genres=[...new Set(movies.map(x=>x.genre))];genres.forEach(g=>{$('genreFilter').insertAdjacentHTML('beforeend',`<option value="${g}">${g}</option>`);$('genres').insertAdjacentHTML('beforeend',`<button class="genre" data-genre="${g}">${g}</button>`)});[...new Set(movies.map(x=>x.year))].sort((a,b)=>b-a).forEach(y=>$('yearFilter').insertAdjacentHTML('beforeend',`<option value="${y}">${y}</option>`));
+$('search').addEventListener('input',render);$('genreFilter').addEventListener('change',render);$('yearFilter').addEventListener('change',render);document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-sort]').forEach(x=>x.classList.remove('active'));b.classList.add('active');sort=b.dataset.sort;render()});$('genres').onclick=e=>{let b=e.target.closest('[data-genre]');if(b){$('genreFilter').value=b.dataset.genre;render();$('filmler').scrollIntoView()}};document.addEventListener('click',e=>{let f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggle(f.dataset.fav);return}let m=e.target.closest('.movie');if(m){let x=all().find(v=>v.name===m.dataset.name);if(x)open(x)}});$('heroDetail').onclick=()=>open(hero);$('heroFav').onclick=()=>toggle(hero.name);$('modalFav').onclick=()=>{if(activeItem){toggle(activeItem.name);$('modalFav').textContent=isSaved(activeItem.name)?'♥ Listemden Çıkar':'＋ Listeme Ekle'}};$('close').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open')});$('menuBtn').onclick=()=>{document.querySelector('.nav').style.display=document.querySelector('.nav').style.display==='flex'?'none':'flex';document.querySelector('.nav').style.position='absolute';document.querySelector('.nav').style.top='60px';document.querySelector('.nav').style.left='0';document.querySelector('.nav').style.right='0';document.querySelector('.nav').style.background='#111';document.querySelector('.nav').style.padding='18px';document.querySelector('.nav').style.flexDirection='column'};setHero(hero);render();
+</script></body></html>
